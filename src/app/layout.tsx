@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { AppProvider } from "@/lib/app-state";
 
 export const metadata: Metadata = {
-  title: "Med-Tip | Notices Médicales Intelligentes & Mascotte IA",
-  description: "Comprenez vos médicaments facilement avec votre guide médical 3D interactif et multilingue.",
+  title: "Med-Tip | Notices Médicales Claires & Mascotte Dr. Pilly",
+  description: "Comprenez facilement vos médicaments en Darija, Arabe, Français ou Anglais.",
 };
 
 export default function RootLayout({
@@ -12,9 +13,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="fr" className="h-full antialiased">
-      <body className="min-h-full flex flex-col font-sans bg-slate-50 text-slate-900">{children}</body>
+    <html lang="fr" className="h-full">
+      <body className="min-h-full flex flex-col font-sans bg-slate-50 text-slate-900 antialiased">
+        <AppProvider>{children}</AppProvider>
+      </body>
     </html>
   );
 }
-

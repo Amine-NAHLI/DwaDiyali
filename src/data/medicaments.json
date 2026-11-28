@@ -5,91 +5,156 @@
       "nom_commercial": "RACIPER",
       "dosage": "20 mg",
       "forme": "Comprimés gastro-résistants",
-      "conditionnement": "Boîtes de 7, 14 et 28 comprimés",
+      "conditionnement": "Boîtes de 7, 14 et 28 comprimés sous blisters thermoformés dessicatifs",
       "image_box": "/images/meds/raciper-box.jpg",
-      "substance_active": {
-        "nom": "Esoméprazole magnésium",
-        "quantite": "20,70 mg d'ésoméprazole magnésium (équivalent à 20,00 mg d'ésoméprazole)"
-      },
       "classe_pharmaco_therapeutique": "Inhibiteur de la pompe à protons (diminue la sécrétion acide au niveau de l'estomac) - Code ATC : A02BC05",
-      "titulaire_amm": "SUN PHARMACEUTICALS MOROCCO LLC",
-      "fabricant": "Sun Pharmaceutical Industries Ltd.",
-      "statut_delivrance": "Tableau C (Liste I)",
-      "indications_therapeutiques": [
-        "Traitement du reflux gastro-oesophagien (RGO) chez l'adulte et l'adolescent de 12 ans et plus (brûlures et régurgitations acides, traitement de l'oesophagite érosive par reflux).",
-        "Traitement de l'ulcère de l'estomac ou du duodénum en cas d'infection par Helicobacter pylori (en association avec des antibiotiques).",
-        "Traitement et prévention des ulcères de l'estomac et du duodénum associés à la prise d'anti-inflammatoires non stéroïdiens (AINS).",
-        "Traitement d'un excès d'acide dans l'estomac dû au syndrome de Zollinger-Ellison.",
-        "Poursuite du traitement après prévention avec RACIPER par voie intraveineuse de la récidive hémorragique d'un ulcère gastro-duodénal."
-      ],
-      "posologie_et_mode_administration": {
-        "mode_administration": "Voie orale. Avaler les comprimés entiers avec un verre d'eau. Les comprimés ne doivent pas être mâchés ni croqués (pour protéger les granules pelliculés contre l'acidité gastrique). Peut être pris à n'importe quel moment de la journée, pendant ou en dehors des repas.",
-        "difficultes_deglutition": "Possibilité de disperser le comprimé dans un verre d'eau non gazeuse. Remuer jusqu'à désintégration et boire la solution contenant les petits granules immédiatement ou dans les 30 minutes. Rincer le verre avec un demi-verre d'eau et boire. Ne pas mâcher ni croquer les granules.",
-        "posologies_usuelles": [
-          "RGO / Traitement des symptômes (brûlures, remontées acides) : 20 mg une fois par jour pendant 4 semaines.",
-          "Cicatrisation de l'oesophagite érosive : 40 mg une fois par jour pendant 4 semaines (ou 4 semaines supplémentaires si non guéri). Prévention de la récidive : 20 mg une fois par jour.",
-          "Infection par Helicobacter pylori : 20 mg deux fois par jour pendant une semaine, associé à des antibiotiques (amoxicilline et clarithromycine).",
-          "Ulcères associés aux AINS : 20 mg une fois par jour pendant 4 à 8 semaines. Prévention : 20 mg une fois par jour.",
-          "Syndrome de Zollinger-Ellison : Dose initiale recommandée de 40 mg deux fois par jour (la dose maximale est de 80 mg deux fois par jour)."
+      "statut_delivrance": "Tableau C (Liste I) - Sur ordonnance médicale",
+      "titulaire_amm": "SUN PHARMACEUTICALS MOROCCO LLC - Local n°12, Lot N°92, Parc Industriel de Bouskoura, Maroc",
+      "fabricant": "Sun Pharmaceutical Industries Ltd. - Village Ganguwala, Tehsil Paonta Sahib, Distt. Sirmour - 173025, Himachal Pradesh - Inde",
+      "date_revision_notice": "Mai 2024",
+      "composition": {
+        "substance_active": "Esoméprazole magnésium : 20,70 mg par comprimé (équivalent à 20,00 mg d'ésoméprazole)",
+        "excipients": [
+          "Sphères de sucre",
+          "Hydroxypropylcellulose",
+          "Crospovidone",
+          "Povidone",
+          "Macrogol 400",
+          "Talc purifié",
+          "Alcool isopropylique",
+          "Eau purifiée",
+          "Hypromellose phtalate",
+          "Diéthylphtalate",
+          "Acétone",
+          "Hydroxypropyl cellulose",
+          "Macrogol 6000",
+          "Chlorure de méthylène",
+          "Cellulose microcristalline",
+          "Fumarate de sodium stéaryl",
+          "Opadry 03B86651 marron",
+          "Macrogol 4000"
         ],
-        "oubli_de_dose": "Prenez-le dès que possible. Si vous êtes à proximité du moment de la dose suivante, ne prenez pas la dose oubliée. Ne prenez pas de dose double."
+        "excipient_effet_notoire": "Saccharose (sphères de sucre)"
+      },
+      "indications_therapeutiques": {
+        "adultes": [
+          "Reflux gastro-oesophagien (RGO) : Traitement de l'oesophagite érosive par reflux (brûlures et régurgitations acides, inflammation et douleur).",
+          "Ulcère de l'estomac ou du duodénum en cas d'infection par la bactérie Helicobacter pylori (en association avec des antibiotiques pour éradiquer l'infection et cicatriser l'ulcère).",
+          "Traitement et prévention des ulcères de l'estomac et du duodénum associés à la prise d'anti-inflammatoires non stéroïdiens (AINS).",
+          "Excès d'acide dans l'estomac dû au syndrome de Zollinger-Ellison.",
+          "Poursuite du traitement après prévention avec RACIPER par voie intraveineuse de la récidive hémorragique d'un ulcère gastro-duodénal."
+        ],
+        "adolescents_des_12_ans": [
+          "Reflux gastro-oesophagien (RGO) lorsque l'acide remonte de l'estomac dans l'oesophage entraînant douleur, inflammation et brûlures.",
+          "Ulcère de l'estomac ou du duodénum en cas d'infection par Helicobacter pylori (associé à des antibiotiques)."
+        ]
+      },
+      "posologie_et_mode_administration": {
+        "mode_administration": "Voie orale. Avaler les comprimés entiers avec un verre d'eau. Les comprimés sont constitués de granules pelliculés protégeant le médicament de l'acidité gastrique : ils NE DOIVENT PAS ÊTRE MÂCHÉS NI CROQUÉS. Peut être pris à n'importe quel moment de la journée, pendant ou en dehors des repas.",
+        "en_cas_de_difficultes_pour_avaler": "Mettre le comprimé dans un verre d'eau non gazeuse (aucun autre liquide ne doit être utilisé). Remuer jusqu'à désintégration complète du comprimé (le mélange ne sera pas limpide). Boire le mélange contenant les petits granules immédiatement ou dans les 30 minutes (toujours remuer avant de boire). Rincer le verre avec un demi-verre d'eau et boire. Ne jamais croquer ni mâcher les granules. Pour les patients ne pouvant pas avaler : dispersion dans l'eau et administration par sonde gastrique.",
+        "posologies_detaillees": {
+          "traitement_symptomes_rgo_brulures": "20 mg une fois par jour pendant 4 semaines.",
+          "traitement_oesophagite_erosive": "40 mg une fois par jour pendant 4 semaines (renouvelable 4 semaines si non cicatrisé). Après cicatrisation : 20 mg une fois par jour.",
+          "infection_helicobacter_pylori": "20 mg deux fois par jour pendant une semaine, en association avec l'amoxicilline et la clarithromycine.",
+          "ulceres_lies_aux_ains": "Traitement : 20 mg une fois par jour pendant 4 à 8 semaines. Prévention : 20 mg une fois par jour.",
+          "syndrome_zollinger_ellison": "Dose initiale recommandée : 40 mg deux fois par jour. Dose maximale : 80 mg deux fois par jour.",
+          "sujets_ages_et_insuffisance_renale": "Aucun ajustement de posologie nécessaire.",
+          "insuffisance_hepatique_severe": "Une dose plus faible peut être nécessaire (dose maximale de 20 mg par jour)."
+        },
+        "conduite_en_cas_doubli": "Prenez-le dès que possible. Si vous êtes à proximité du moment de prendre la dose suivante, ne prenez pas la dose oubliée et poursuivez normalement. Ne prenez pas de dose double pour compenser.",
+        "conduite_en_cas_de_surdosage": "Consultez immédiatement votre médecin ou votre pharmacien."
       },
       "contre_indications_strictes": [
         "Allergie (hypersensibilité) à l'ésoméprazole ou à l'un des excipients.",
         "Allergie à un autre inhibiteur de la pompe à protons (pantoprazole, lansoprazole, rabéprazole, oméprazole).",
-        "Prise d'un médicament contenant du nelfinavir (utilisé dans le traitement de l'infection par le VIH)."
+        "Prise concomitante d'un médicament contenant du nelfinavir (utilisé dans le traitement de l'infection par le VIH)."
       ],
       "mises_en_garde_et_precautions": [
-        "Signes d'alarme devant motiver une consultation immédiate : perte de poids sans raison, vomissements répétés ou de sang, difficultés pour avaler, selles noires teintées de sang.",
-        "Informer le médecin en cas de problèmes hépatiques sévères ou problèmes rénaux sévères.",
-        "Risque accru de fracture de la hanche, du poignet ou des vertèbres en cas de prise prolongée (> 1 an).",
-        "Réaction cutanée : consulter si éruption cutanée sur les zones exposées au soleil.",
-        "Contient du saccharose (déconseillé chez les patients présentant une intolérance au fructose ou déficit en sucrase/isomaltase)."
+        "Signes d'alerte pouvant masquer d'autres maladies (consulter immédiatement) : perte de poids sans raison, vomissements de nourriture ou de sang, difficultés pour avaler, selles noires teintées de sang.",
+        "Utilisation prolongée (> 1 an) : risque légèrement accru de fracture de la hanche, du poignet ou des vertèbres, notamment chez les sujets âgés ou sous corticoïdes.",
+        "Réactions cutanées : si apparition d'une éruption cutanée en particulier au niveau des zones exposées au soleil, prévenir le médecin sans délai (risque de lupus érythémateux cutané subaigu).",
+        "Examen sanguin spécifique : prévenir le médecin si vous devez effectuer un dosage de la Chromogranine A.",
+        "Intolérance au saccharose : contient du sucre (saccharose), contre-indiqué en cas d'intolérance héréditaire rare aux sucres."
       ],
+      "interactions_medicamenteuses": [
+        "Ne jamais associer avec : nelfinavir (médicament contre le VIH).",
+        "Signaler obligatoirement au médecin la prise de : atazanavir, clopidogrel, kétoconazole, itraconazole, voriconazole, erlotinib, citalopram, imipramine, clomipramine, diazépam, phénytoïne, anticoagulants (warfarine), cilostazol, cisapride, digoxine, méthotrexate, tacrolimus, rifampicine, millepertuis (Hypericum perforatum)."
+      ],
+      "grossesse_allaitement_et_fertilite": {
+        "grossesse": "Si vous êtes enceinte ou planifiez une grossesse, demandez conseil à votre médecin ou pharmacien avant de prendre ce médicament.",
+        "allaitement": "On ne sait pas si RACIPER passe dans le lait maternel : en conséquence, vous ne devez pas utiliser RACIPER lorsque vous allaitez."
+      },
+      "conduite_de_vehicules": "RACIPER n'est pas susceptible d'entraîner des effets sur l'aptitude à conduire des véhicules. Cependant, des effets secondaires tels que des étourdissements et une vision trouble peuvent survenir peu fréquemment ou rarement. Si vous êtes affecté, ne conduisez pas.",
       "effets_indesirables": {
-        "frequents": [
+        "arret_immediat_si": [
+          "Jaunisse (peau ou yeux jaunes), urines foncées et fatigue (atteinte sévère du foie).",
+          "Apparition soudaine d'une respiration sifflante, gonflement des lèvres, de la langue, de la gorge ou du corps, éruptions cutanées, difficultés à avaler (réaction allergique grave).",
+          "Éruption cutanée sévère avec rougeurs, cloques ou desquamation pouvant s'étendre aux muqueuses (syndrome de Stevens-Johnson, syndrome de Lyell, DRESS)."
+        ],
+        "frequents_1_sur_10": [
           "Maux de tête",
-          "Effets gastro-intestinaux : diarrhée, douleurs à l'estomac, constipation, flatulence, nausées, vomissements",
+          "Effets digestifs : diarrhée, douleurs à l'estomac, constipation, flatulence",
+          "Nausées, vomissements",
           "Polypes bénins dans l'estomac"
         ],
-        "peu_frequents": [
+        "peu_frequents_1_sur_100": [
           "Gonflement des pieds et des chevilles",
           "Troubles du sommeil (insomnie)",
           "Étourdissements, fourmillements, somnolence, vertiges",
           "Sécheresse de la bouche",
-          "Augmentation des enzymes du foie au bilan sanguin",
+          "Augmentation des enzymes hépatiques au bilan sanguin",
           "Éruptions cutanées, urticaire et démangeaisons",
-          "Fracture de la hanche, du poignet ou des vertèbres (usage prolongé)"
+          "Fracture de la hanche, du poignet ou des vertèbres (si utilisation prolongée)"
         ],
-        "rares_et_tres_rares": [
-          "Jaunisse (peau ou yeux jaunes), urines sombres (atteinte hépatique)",
-          "Apparition soudaine d'une respiration sifflante, gonflement des lèvres/langue/gorge, éruptions cutanées (réaction allergique grave)",
-          "Éruptions cutanées sévères avec cloques ou desquamation (syndrome de Stevens-Johnson, syndrome de Lyell)",
-          "Baisse des globules blancs (agranulocytose) ou des plaquettes",
-          "Baisse du taux de sodium ou de magnésium dans le sang"
+        "rares_1_sur_1000": [
+          "Diminution du nombre de globules blancs (leucopénie) ou de plaquettes",
+          "Diminution du taux de sodium dans le sang (faiblesse, crampes, vomissements)",
+          "Agitation, confusion, dépression",
+          "Troubles du goût",
+          "Troubles de la vue (vision trouble)",
+          "Respiration sifflante ou souffle court (bronchospasme)",
+          "Inflammation de l'intérieur de la bouche",
+          "Infection de l'intestin liée à un champignon (candidose gastro-intestinale)",
+          "Troubles hépatiques incluant la jaunisse",
+          "Perte de cheveux (alopécie)",
+          "Éruption cutanée lors d'exposition au soleil",
+          "Douleurs articulaires (arthralgie) ou musculaires (myalgie)",
+          "Sensation de faiblesse, manque d'énergie, augmentation de la sueur"
+        ],
+        "tres_rares_1_sur_10000": [
+          "Modification du nombre de cellules du sang incluant l'agranulocytose",
+          "Agressivité, hallucinations visuelles, sensorielles ou auditives",
+          "Troubles hépatiques sévères entraînant une insuffisance hépatique et encéphalopathie",
+          "Faiblesse musculaire, troubles rénaux sévères",
+          "Gonflement des seins chez l'homme (gynécomastie)"
+        ],
+        "frequence_indeterminee": [
+          "Baisse du taux de magnésium dans le sang (fatigue, contractions musculaires involontaires, désorientation, vertiges, convulsions, accélération du rythme cardiaque).",
+          "Inflammation de l'intestin (entraînant des diarrhées).",
+          "Éruption cutanée potentiellement accompagnée de douleurs articulaires."
         ]
       },
-      "conditions_conservation": "Conserver à une température ne dépassant pas 25°C. Tenir hors de la portée des enfants.",
+      "conditions_conservation": "À conserver à une température ne dépassant pas 25°C. Tenir hors de la portée et de la vue des enfants.",
       "explications_mascotte": {
         "fr": {
-          "resume_simple": "RACIPER réduit l'acidité de votre estomac pour soulager les brûlures, les remontées acides et soigner les ulcères.",
-          "conseil_cle": "Avalez le comprimé avec un verre d'eau SANS LE CROQUER ni le mâcher. Vous pouvez le prendre pendant ou hors des repas.",
-          "alerte_securite": "Ne le prenez JAMAIS si vous êtes allergique aux médicaments de l'estomac (IPP) ou si vous prenez du nelfinavir pour le VIH."
+          "resume_simple": "RACIPER réduit l'acidité de votre estomac pour traiter le reflux acide, les brûlures et soigner les ulcères.",
+          "conseil_cle": "Avalez le comprimé entier avec un verre d'eau SANS LE CROQUER ni le mâcher. Peut être pris avec ou sans nourriture.",
+          "alerte_securite": "Ne jamais prendre avec le nelfinavir (VIH) ou en cas d'allergie aux inhibiteurs d'acide gastrique (IPP)."
         },
         "darija": {
-          "resume_simple": "RACIPER kay-naqqas l-7mouda f l-ma3da bash y-khffef l-7riq dyal l-ma3da w t-tla3 dyal l-7mouda w y-dawi l-ma3da.",
-          "conseil_cle": "Sret l-7abba m3a kass dyal l-ma BLA MA T-MDAGHHA w bla ma t-fartechha. Tqder takhdou f ay waqt, m3a l-makla wlla blash.",
-          "alerte_securite": "MAMNOU3 takhdou ila 3ndek 7assasiya men dwayat l-ma3da l-khrin (oméprazole...) wlla ila katakhod nelfinavir dyal l-VIH."
+          "resume_simple": "راسيبر كينقص الحموضة ف المعدة باش يخفف الحريق والطلوع ديال الحموضة ويداوي القرحة.",
+          "conseil_cle": "سرط الحبة كاملة مع كاس د الما بلا ما تمضغها وبلا ما تفرتشها. تقدر تاخدها ف أي وقت مع الماكلة ولا بلاش.",
+          "alerte_securite": "ممنوع تاخدو مع دوا نيلفينافير ولا إذا عندك حساسية من أدوية المعدة لخرين."
         },
         "ar": {
-          "resume_simple": "راسيبر (RACIPER) يقلل من إفراز الحمض في المعدة لعلاج الحموضة وحرقة المريء وقرحة المعدة.",
-          "conseil_cle": "ابلع القرص كاملاً مع كأس ماء دون مضغه أو سحقه. يمكن تناوله مع الطعام أو بدونه.",
-          "alerte_securite": "ممنوع تماماً إذا كنت تعاني من حساسية لأدوية المعدة المماثلة أو إذا كنت تتناول دواء نيلفينافير (Nelfinavir)."
+          "resume_simple": "راسيبر يقلل إفراز الحمض في المعدة لعلاج الارتجاع المريئي والحموضة وقرحة المعدة.",
+          "conseil_cle": "ابلع القرص كاملاً مع كأس ماء دون مضغه أو سحقه. يمكن تناوله في أي وقت مع أو بدون طعام.",
+          "alerte_securite": "ممنوع تماماً مع دواء نيلفينافير أو في حالة وجود حساسية سابقة لأدوية المعدة المماثلة."
         },
         "en": {
-          "resume_simple": "RACIPER reduces stomach acid production to treat acid reflux, heartburn, and stomach ulcers.",
-          "conseil_cle": "Swallow the tablet whole with a glass of water. DO NOT chew or crush it. Can be taken with or without food.",
-          "alerte_securite": "DO NOT take if you are allergic to proton pump inhibitors or taking nelfinavir (HIV treatment)."
+          "resume_simple": "RACIPER reduces stomach acid production to treat acid reflux, heartburn, and gastrointestinal ulcers.",
+          "conseil_cle": "Swallow whole with a glass of water WITHOUT chewing or crushing. Can be taken with or without food.",
+          "alerte_securite": "Contraindicated with nelfinavir (HIV medication) and in case of allergy to proton pump inhibitors."
         }
       }
     },
@@ -98,75 +163,78 @@
       "nom_commercial": "EFFIPRED",
       "dosage": "20 mg",
       "forme": "Comprimés effervescents",
-      "conditionnement": "Boîte de 20 comprimés effervescents à 20 mg",
+      "conditionnement": "Boîte de 20 comprimés effervescents à 20 mg (existe aussi en boîte de 30 comprimés à 5 mg)",
       "image_box": "/images/meds/effipred-box.jpg",
-      "substance_active": {
-        "nom": "Prednisolone",
-        "quantite": "20 mg de prednisolone (sous forme de métasulfobenzoate de sodium) par comprimé effervescent"
-      },
-      "classe_pharmaco_therapeutique": "Glucocorticoïde à usage systémique (anti-inflammatoire, antiallergique et immunodépressif)",
-      "titulaire_amm": "LAPROPHAN S.A.",
-      "fabricant": "Laboratoires de Produits Pharmaceutiques d'Afrique du Nord LAPROPHAN S.A. Casablanca",
+      "classe_pharmaco_therapeutique": "Glucocorticoïde à usage systémique (propriétés anti-inflammatoires, antiallergiques et immunodépressives)",
       "statut_delivrance": "Sur ordonnance médicale",
+      "titulaire_amm": "LABORATOIRES DE PRODUITS PHARMACEUTIQUES D'AFRIQUE DU NORD LAPROPHAN S.A.",
+      "fabricant": "LAPROPHAN S.A. 21, Rue des Oudaya - Casablanca - Maroc (Code F56240P071200)",
+      "composition": {
+        "substance_active": "Prednisolone : 20 mg (sous forme de métasulfobenzoate de sodium) par comprimé effervescent à 20 mg",
+        "excipient_qsp": "Excipient qsp 1 comprimé effervescent",
+        "excipients_effet_notoire": [
+          "Benzoate de sodium",
+          "Sodium : la teneur en sodium est de 43 mg de sodium par comprimé à 20 mg (et 28,6 mg de sodium par comprimé à 5 mg)"
+        ]
+      },
       "indications_therapeutiques": [
         "Affections rhumatologiques.",
-        "Affections respiratoires (notamment crise d'asthme, bronchite inflammatoire).",
+        "Affections respiratoires (notamment crise d'asthme sévère, bronchopneumopathies).",
         "Affections ORL et ophtalmologiques.",
         "Affections neurologiques.",
         "Affections néphrologiques et néoplasiques.",
-        "Affections infectieuses (en association avec un traitement anti-infectieux adapté).",
-        "Affections hématologiques, endocriniennes, digestives, dermatologiques et collagénoses."
+        "Affections infectieuses (obligatoirement associées à un traitement anti-infectieux approprié).",
+        "Affections hématologiques, endocriniennes, digestives, dermatologiques, et dans les connectivites et collagénoses."
       ],
       "posologie_et_mode_administration": {
         "mode_administration": "Voie orale. Prendre les comprimés dissous dans un verre d'eau, AU COURS DES REPAS, de préférence en UNE PRISE LE MATIN.",
-        "regle_arret": "ATTENTION : Ne jamais arrêter brutalement le traitement mais diminuer progressivement les doses en suivant la prescription de votre médecin.",
-        "suivi_strict": "Se conformer strictement à la prescription du médecin pour la dose et la durée."
+        "regle_darret_fondamentale": "NE JAMAIS ARRÊTER BRUTALEMENT LE TRAITEMENT : la diminution des doses doit être progressive en suivant strictement la prescription du médecin.",
+        "posologie": "Se conformer strictement à la prescription du médecin (dose et durée individualisées selon la pathologie)."
       },
       "contre_indications_strictes": [
         "Tout état infectieux non traité par antibiotiques ou antimycosiques.",
-        "Certaines viroses en évolution (herpès, varicelle, zona, hépatite).",
+        "Certaines viroses en évolution (notamment herpès, varicelle, zona, hépatite virale).",
         "États psychotiques encore non contrôlés par un traitement."
       ],
       "mises_en_garde_et_precautions": [
-        "En cas de traitement prolongé : observer un régime pauvre en sucres et enrichi en protéines et en calcium.",
-        "Teneur en sodium importante : 43 mg de sodium par comprimé à 20 mg. Réduire l'apport en sel (sodium) dans l'alimentation.",
-        "Prévenir le médecin en cas de diabète, ostéoporose, ulcère digestif ancien ou récent, hypertension artérielle, insuffisance rénale, grossesse ou allaitement.",
-        "Mise en garde sportifs : cette spécialité contient un principe actif pouvant induire une réaction positive lors des contrôles antidopage."
+        "En cas de traitement prolongé : observer impérativement un régime pauvre en sucres et enrichi en protéines et en calcium.",
+        "Apport en sodium : Réduire l'apport en sodium (sel) en tenant compte de la teneur de 43 mg de sodium par comprimé à 20 mg.",
+        "Dans tous les cas : Prévenir votre médecin traitant de toute autre maladie (hypertension artérielle, diabète, ostéoporose, ulcère digestif récent ou ancien, insuffisance rénale) ou en cas de grossesse ou d'allaitement.",
+        "Interactions médicamenteuses à signaler systématiquement : médicaments pour le coeur, aspirine, anticoagulants, antidiabétiques, certains antibiotiques, diurétiques hypokaliémiants, anti-épileptiques.",
+        "Mise en garde sportifs : Cette spécialité contient un principe actif pouvant induire une réaction positive lors des contrôles antidopage."
       ],
       "effets_indesirables": {
-        "frequents": [
-          "Troubles digestifs, irritation gastrique",
-          "Excitation, insomnie, nervosité",
-          "Prise de poids, gonflement (rétention d'eau et de sel)"
-        ],
-        "en_cas_traitement_prolonge": [
-          "Modification de l'aspect physique (visage arrondi, bosse de graisse)",
-          "Fragilité osseuse (ostéoporose)",
-          "Augmentation de la tension artérielle et de la glycémie (diabète)",
-          "Baisse de l'immunité face aux infections"
+        "avertissement": "Comme tout produit actif, ce médicament peut, chez certaines personnes, entraîner des effets plus ou moins gênants ; ne pas hésiter à demander l'avis de votre médecin ou de votre pharmacien.",
+        "effets_connus_corticoïdes": [
+          "Troubles digestifs (brûlures d'estomac, ulcère)",
+          "Prise de poids, rétention d'eau et de sel, gonflement du visage",
+          "Troubles du sommeil, nervosité, excitation",
+          "Élévation de la tension artérielle et de la glycémie",
+          "Fragilisation osseuse lors de prises prolongées"
         ]
       },
-      "conditions_conservation": "Stocker à l'abri de la chaleur et de l'humidité. Tenir hors de la portée des enfants.",
+      "conditions_conservation": "Stocker à l'abri de la chaleur et de l'humidité. NE LAISSEZ PAS LES MÉDICAMENTS À LA PORTÉE DES ENFANTS.",
+      "mentions_legales": "Ceci est un médicament. Un médicament n'est pas un produit comme les autres. Il vous concerne, vous et votre santé. Ne pas utiliser sans avis médical. Ne pas répéter sans ordonnance.",
       "explications_mascotte": {
         "fr": {
-          "resume_simple": "EFFIPRED est un anti-inflammatoire puissant à base de cortisone pour traiter les inflammations sévères et allergies.",
-          "conseil_cle": "Dissolvez le comprimé dans un verre d'eau LE MATIN PENDANT LE REPAS. Ne JAMAIS arrêter d'un coup sans l'accord du médecin.",
-          "alerte_securite": "Contient 43 mg de sodium (attention au sel). Interdit en cas d'infection virale active (varicelle, zona, herpès)."
+          "resume_simple": "EFFIPRED est un anti-inflammatoire puissant (cortisone) utilisé pour traiter l'asthme, les allergies sévères et les inflammations aiguës.",
+          "conseil_cle": "Faites dissoudre le comprimé dans un verre d'eau LE MATIN PENDANT LE PETIT-DÉJEUNER. Ne JAMAIS arrêter d'un coup.",
+          "alerte_securite": "Attention au sel (contient 43 mg de sodium). Strictement interdit en cas d'infection virale active comme la varicelle ou le zona."
         },
         "darija": {
-          "resume_simple": "EFFIPRED dwa fih l-corticoïde modad li-ltihab s-sh7i7, kay-sta3mel l-d-diqa, l-7assasiya w l-iltihabat.",
-          "conseil_cle": "Dwwb l-7abba f kass d l-ma F S-SBA7 M3A L-FTOR. MAMNOU3 t-wqqfou dgga we7da, khass t-nqess b shwiya b shwiya 3la 7sab t-tbib.",
-          "alerte_securite": "Fih l-mel7a (43 mg dyal sodium). Mamnou3 ila kan fik bouhamroun (varicelle) wlla l-hépatique wlla chi mardh d l-virus ma mdawish."
+          "resume_simple": "إيفِيبريد دوا فيه الكورتيكوييد صحيح مضاد للالتهاب، كيتستعمل للضيقة، الحساسية المجهدة والالتهابات.",
+          "conseil_cle": "ذوب الحبة ف كاس د الما ف الصباح مع الفطور. ممنوع توقفو ف دقة وحدة، خاص تنقص بشوية بشوية كما قال الطبيب.",
+          "alerte_securite": "فيه الملحة (ثلاثة وأربعين ميليغرام صوديوم). ممنوع إلا كان فيك بوحمرون ولا زونا ولا هربس ما مداويش."
         },
         "ar": {
-          "resume_simple": "إيفِيبريد (EFFIPRED) مضاد قوي للالتهابات من فئة الكورتيزون لعلاج الحساسية الشديدة وأمراض الصدر والروماتيزم.",
-          "conseil_cle": "قم بإذابة القرص في كأس ماء في الصباح أثناء وجبة الإفطار. ممنوع إيقاف الدواء فجأة بل بالتدريج وفقاً للطبيب.",
-          "alerte_securite": "يحتوي على 43 ملغ من الصوديوم (الملح). ممنوع في حالات العدوى الفيروسية غير المعالجة (مثل جدري الماء والهربس)."
+          "resume_simple": "إيفِيبريد مضاد قوي للالتهاب من مشتقات الكورتيزون لعلاج أزمات الربو والحساسية الشديدة والالتهابات.",
+          "conseil_cle": "أذب القرص في كأس ماء في الصباح أثناء وجبة الإفطار. لا توقف العلاج فجأة أبداً بل بالتدريج وفقاً لإرشادات الطبيب.",
+          "alerte_securite": "يحتوي على ثلاثة وأربعين مليغراماً من الصوديوم. ممنوع تماماً في حالات العدوى الفيروسية النشطة كجدري الماء أو الهربس."
         },
         "en": {
-          "resume_simple": "EFFIPRED is a potent anti-inflammatory corticosteroid (prednisolone) for severe inflammatory and allergic conditions.",
-          "conseil_cle": "Dissolve the tablet in a glass of water IN THE MORNING WITH FOOD. NEVER stop abruptly; taper off as instructed.",
-          "alerte_securite": "Contains 43 mg sodium per tablet. Strictly contraindicated in untreated active viral infections (herpes, chickenpox)."
+          "resume_simple": "EFFIPRED is a potent anti-inflammatory corticosteroid (prednisolone) for acute inflammation, severe allergies, and asthma.",
+          "conseil_cle": "Dissolve the tablet in water IN THE MORNING WITH BREAKFAST. NEVER stop treatment abruptly; taper off as directed.",
+          "alerte_securite": "Contains 43 mg sodium. Contraindicated in untreated viral infections (such as chickenpox, herpes, or shingles)."
         }
       }
     },
@@ -175,73 +243,96 @@
       "nom_commercial": "DIFAL",
       "dosage": "50 mg",
       "forme": "Comprimés gastro-résistants",
-      "conditionnement": "Boîte de 30 comprimés",
+      "conditionnement": "Boîte de 30 comprimés (existe aussi en 25 mg, suppositoires 25mg et 100mg, solution injectable IM 75mg/3ml)",
       "image_box": "/images/meds/difal-box.jpg",
-      "substance_active": {
-        "nom": "Diclofénac de sodium",
-        "quantite": "50 mg de diclofénac de sodium par comprimé"
-      },
-      "classe_pharmaco_therapeutique": "Anti-inflammatoire non stéroïdien (AINS), antalgique et antipyrétique - Code ATC : M01AB05",
+      "classe_pharmaco_therapeutique": "Anti-inflammatoire non stéroïdien (AINS), antalgique et antipyrétique agissant par inhibition de la synthèse des prostaglandines - Code ATC : M01AB05",
+      "statut_delivrance": "Tableau A (Liste I) - Sur ordonnance médicale",
       "titulaire_amm": "LABORATOIRES PHARMACEUTIQUES GALENICA",
-      "fabricant": "Galenica, Bouskoura - Casablanca - Maroc",
-      "statut_delivrance": "Tableau A (Liste I) - Sur ordonnance",
+      "fabricant": "Galenica - N°13, G5 - Z.I. Ouled Saleh - Bouskoura - 20180 Casablanca - Maroc",
+      "date_revision_notice": "Novembre 2018",
+      "composition": {
+        "substance_active": "Diclofénac de sodium : 50 mg par comprimé",
+        "excipients_effet_notoire": [
+          "Lactose",
+          "Colorant jaune orangé S (E110)"
+        ]
+      },
       "indications_therapeutiques": [
-        "Traitement symptomatique au long cours des rhumatismes inflammatoires chroniques (polyarthrite rhumatoïde, spondylarthrite ankylosante) et de certaines arthroses douloureuses et invalidantes.",
-        "Traitement symptomatique de courte durée des poussées aiguës de rhumatismes abarticulaires (épaules douloureuses, tendinites, bursites), arthrites microcristallines, arthroses, lombalgies, radiculalgies sévères.",
+        "Traitement symptomatique au long cours des rhumatismes inflammatoires chroniques (notamment polyarthrite rhumatoïde, spondylarthrite ankylosante ou syndromes apparentés tels que le syndrome de Fiessinger-Leroy-Reiter, et rhumatisme psoriasique) et de certaines arthroses douloureuses et invalidantes.",
+        "Traitement symptomatique de courte durée des poussées aiguës des rhumatismes abarticulaires (épaules douloureuses aiguës, tendinites, bursites), arthrites microcristallines, arthroses, lombalgies, radiculalgies sévères.",
         "Traitement des dysménorrhées essentielles (règles douloureuses), après bilan étiologique."
       ],
       "posologie_et_mode_administration": {
-        "mode_administration": "Voie orale. Avaler les comprimés entiers sans les croquer avec un grand verre d'eau, DE PRÉFÉRENCE PENDANT LE REPAS.",
-        "adultes": "Traitement d'attaque : 150 mg par jour (ex: 1 comprimé à 50 mg 3 fois par jour) pendant 7 jours maximum. Traitement d'entretien : 75 à 100 mg par jour en 2 ou 3 prises. Règles douloureuses : 100 mg par jour en 2 prises.",
-        "enfants": "Comprimé à 50 mg réservé à l'adulte et à l'enfant de PLUS DE 35 KG (environ 12 ans)."
+        "mode_administration": "Voie orale. Avaler les comprimés entiers sans les croquer avec un verre d'eau, DE PRÉFÉRENCE PENDANT LE REPAS.",
+        "doses_adultes": {
+          "traitement_dattaque_poussees_aigues": "150 mg par jour pendant 7 jours maximum (soit 1 comprimé à 50 mg 3 fois par jour).",
+          "traitement_dentretien": "75 à 100 mg par jour en 2 ou 3 prises (soit 1 comprimé à 50 mg 2 fois par jour).",
+          "dysmenorrhees_regles_douloureuses": "100 mg par jour en 2 prises (soit 1 comprimé à 50 mg matin et soir)."
+        },
+        "population_pediatrique": "Comprimé à 50 mg formellement réservé à l'adulte et à l'enfant de PLUS DE 35 KG (soit environ à partir de 12 ans).",
+        "instructions_en_cas_doubli": "Ne prenez pas de dose double pour compenser la dose que vous avez oublié de prendre.",
+        "symptomes_et_conduite_en_cas_de_surdosage": "Symptômes : céphalées, agitation motrice, secousses musculaires, irritabilité accrue, ataxie, vertiges, convulsions surtout chez l'enfant en bas âge, douleurs épigastriques, nausées, vomissements, hématémèse, diarrhée, ulcère gastroduodénal, troubles hépatiques, oligurie. Conduite à tenir : transfert immédiat en milieu hospitalier spécialisé, évacuation rapide par lavage gastrique, dialyse en cas d'insuffisance rénale, diazépam ou phénobarbital en cas de convulsions."
       },
       "contre_indications_strictes": [
-        "GROSSESSE : Contre-indiqué formellement à partir du début du 5ème mois de grossesse (au-delà de 24 semaines d'aménorrhée).",
-        "Enfant de moins de 35 kg pour la forme comprimé à 50 mg.",
-        "Antécédents d'allergie ou d'asthme déclenchés par la prise de diclofénac, d'aspirine ou d'autres AINS.",
+        "GROSSESSE : Contre-indiqué formellement au-delà de 24 semaines d'aménorrhée (début du 5ème mois de grossesse). Une seule prise même ponctuelle peut avoir des conséquences graves (cardiaques et rénales) sur le foetus.",
+        "Enfant de moins de 35 kg pour les comprimés à 50 mg (et moins de 6 ans pour les comprimés à 25 mg).",
+        "Antécédents d'allergie ou d'asthme déclenchés par la prise de diclofénac ou de substances d'activité proche (aspirine ou autres AINS).",
         "Ulcère gastrique ou duodénal évolutif.",
         "Antécédents d'hémorragie ou de perforation digestive au cours d'un précédent traitement par AINS.",
-        "Insuffisance hépatique sévère, insuffisance rénale sévère, insuffisance cardiaque sévère non contrôlée."
+        "Insuffisance hépatocellulaire sévère.",
+        "Insuffisance rénale sévère.",
+        "Insuffisance cardiaque sévère non contrôlée."
       ],
       "mises_en_garde_et_precautions": [
-        "Risque digestif sévère : Hémorragies gastro-intestinales ou ulcères possibles à tout moment sans signes d'alerte préalables. Arrêter immédiatement si saignement ou douleurs d'estomac.",
-        "Risque cardiovasculaire : Risque accru d'infarctus du myocarde ou d'AVC, particulièrement à forte dose (> 150 mg/jour) et en traitement prolongé.",
-        "Interactions dangereuses : Ne pas associer à d'autres AINS ou à l'aspirine (risque hémorragique majeur). Prudence avec les anticoagulants et le lithium.",
-        "Contient du lactose et du colorant jaune orangé S."
+        "Effets gastro-intestinaux sévères : Des hémorragies, ulcérations ou perforations gastro-intestinales parfois fatales peuvent survenir à tout moment sans signes d'alerte. Arrêter immédiatement en cas de saignement digestif.",
+        "Effets cardiovasculaires et cérébrovasculaires : Risque accru d'événements thrombotiques artériels (infarctus du myocarde, AVC), surtout à forte dose (150 mg/j) et sur une longue durée.",
+        "Effets cutanés graves : Des réactions cutanées sévères (syndrome de Stevens-Johnson, syndrome de Lyell) ont été rapportées très rarement. Arrêter dès la première apparition d'un rash cutané.",
+        "Rétention hydrosodée et oedèmes : Surveillance requise chez les insuffisants cardiaques et hypertendus.",
+        "Effet hépatique : Surveillance des transaminases sanguines.",
+        "Précautions chez les femmes souhaitant concevoir : Comme tout AINS, peut altérer la fertilité féminine de façon réversible à l'arrêt.",
+        "Excipients : Contient du lactose (déconseillé en cas de galactosémie congénitale ou déficit en lactase) et du colorant jaune orangé S (risque allergique)."
       ],
-      "effets_indesirables": {
-        "les_plus_frequents": [
-          "Troubles digestifs : nausées, vomissements, diarrhées, crampes abdominales, dyspepsie, flatulences, douleurs d'estomac"
-        ],
-        "graves_ou_alertes": [
-          "Ulcère gastrique ou duodénal, perforation ou hémorragie digestive",
-          "Réactions allergiques : crise d'asthme, urticaire, gonflement du visage ou de la gorge",
-          "Réactions cutanées graves (syndrome de Stevens-Johnson ou Lyell)",
-          "Élévation des transaminases (foie), jaunisse",
-          "Rétention d'eau, oedèmes, hypertension artérielle, insuffisance rénale"
-        ]
+      "interactions_medicamenteuses": [
+        "Déconseillées : Autres AINS, acide acétylsalicylique (aspirine) à doses anti-inflammatoires (majoration du risque ulcérogène et hémorragique), anticoagulants oraux et héparines (risque d'hémorragie), lithium, méthotrexate à doses > 20 mg/semaine, pémétrexed.",
+        "Nécessitant des précautions d'emploi : Ciclosporine, tacrolimus (risque de néphrotoxicité), diurétiques, inhibiteurs de l'enzyme de conversion (IEC), antagonistes des récepteurs de l'angiotensine II (risque d'insuffisance rénale aiguë), méthotrexate à faibles doses.",
+        "À prendre en compte : Bêtabloquants, déférasirox, antiagrégants plaquettaires et ISRS (risque hémorragique accru)."
+      ],
+      "grossesse_et_allaitement": {
+        "grossesse": "Jusqu'à 12 semaines : à éviter sauf nécessité absolue. Entre 12 et 24 semaines : prise brève sur prescription stricte. Au-delà de 24 semaines (5ème mois) : CONTRE-INDICATION ABSOLUE.",
+        "allaitement": "Le diclofénac passant dans le lait maternel, par mesure de précaution il convient d'éviter de l'administrer chez la femme qui allaite."
       },
-      "conditions_conservation": "Tenir hors de la portée des enfants. Conserver à température inférieure à 30°C.",
+      "effets_sur_aptitude_a_conduire": "Les patients doivent être informés qu'en cas de survenue de troubles de la vision, de somnolence, de vertiges ou d'autres troubles du système nerveux central, ils doivent s'abstenir de conduire des véhicules ou d'utiliser des machines.",
+      "effets_indesirables": {
+        "gastro_intestinaux_frequents": "Nausées, vomissements, diarrhées, crampes abdominales, dyspepsie, flatulences, anorexie. Rare : ulcère gastroduodénal, perforation ou hémorragie digestive. Cas isolés : pancréatite, stomatite ulcéreuse.",
+        "cardiovasculaires": "Oedème, hypertension, insuffisance cardiaque.",
+        "cutanes": "Éruptions, urticaire, eczéma. Très rarement : réactions bulleuses sévères (syndrome de Stevens-Johnson, syndrome de Lyell), photosensibilisation, chute de cheveux.",
+        "systeme_nerveux": "Peu fréquent : céphalées, étourdissements ou vertiges. Rarement : somnolence.",
+        "rein": "Rétention hydrosodée, insuffisance rénale aiguë, néphrite interstitielle, nécrose papillaire.",
+        "foie": "Augmentation des transaminases. Rarement : hépatite avec ou sans ictère (jaunisse).",
+        "sang": "Très rarement : leucopénie, agranulocytose, thrombocytopénie, anémie aplasique ou hémolytique.",
+        "hypersensibilite": "Bronchospasme, réactions anaphylactiques ou anaphylactoïdes avec hypotension."
+      },
+      "conditions_conservation": "Conserver à une température inférieure à 30°C. Tenir hors de la portée et de la vue des enfants.",
       "explications_mascotte": {
         "fr": {
-          "resume_simple": "DIFAL est un puissant anti-inflammatoire et antidouleur pour les douleurs articulaires, tendinites et règles douloureuses.",
-          "conseil_cle": "Prenez-le OBLIGATOIREMENT PENDANT LE REPAS avec un grand verre d'eau sans croquer le comprimé pour protéger votre estomac.",
-          "alerte_securite": "STRICTEMENT INTERDIT aux femmes enceintes à partir du 5ème mois et aux personnes ayant un ulcère d'estomac ou une allergie à l'aspirine."
+          "resume_simple": "DIFAL est un puissant anti-inflammatoire et antidouleur pour soulager les articulations, tendinites, le dos et les règles douloureuses.",
+          "conseil_cle": "Prenez-le OBLIGATOIREMENT PENDANT LE REPAS avec un grand verre d'eau sans croquer le comprimé.",
+          "alerte_securite": "INTERDIT FORMEL DÈS LE 5ÈME MOIS DE GROSSESSE, en cas d'ulcère à l'estomac ou d'allergie à l'aspirine."
         },
         "darija": {
-          "resume_simple": "DIFAL dwa s-sh7i7 modad l-iltihab w l-7riq dyal l-mfasel, d-dhar, l-berda w l-7riq dyal l-wja3 dyal l-7ayd.",
-          "conseil_cle": "KOUDHOU DAROURI WST L-MAKLA (f wjst l-ghda wlla l-3sha) m3a kass kbir d l-ma bla ma t-fartech l-7abba bash ma t-jra7sh l-ma3da.",
-          "alerte_securite": "MAMNOU3 9AT3AN 3la l-mra l-7amla men ch-har l-khames l-fouq, w 3la li 3ndo l-gar7a dyal l-ma3da wlla 7assasiya men l'aspegic."
+          "resume_simple": "ديفال دوا صحيح مضاد للالتهاب والحريق ديال المفاصل، الظهر، البرودة والحريق ديال وجع الحيض.",
+          "conseil_cle": "خدو ضروري وسط الماكلة مع كاس كبير د الما بلا ما تفرتش الحبة باش ما تجرحش المعدة.",
+          "alerte_securite": "ممنوع قطعا على المرا الحاملة من الشهر الخامس لفوق، وعلى لي عندو القرحة ديال المعدة ولا حساسية من الأسبيجيك."
         },
         "ar": {
-          "resume_simple": "ديفال (DIFAL) مسكن قوي ومضاد للالتهاب لآلام المفاصل والظهر والروماتيزم وآلام الدورة الشهرية.",
+          "resume_simple": "ديفال مسكن قوي ومضاد للالتهاب لآلام المفاصل والظهر والروماتيزم وآلام الدورة الشهرية.",
           "conseil_cle": "يجب تناوله بالضرورة وسط وجبة الطعام مع كأس ماء كبير دون مضغ القرص لحماية المعدة.",
-          "alerte_securite": "ممنوع قطعياً على المرأة الحامل ابتداءً من الشهر الخامس، ولمن يعاني من قرحة المعدة أو حساسية للأسبرين."
+          "alerte_securite": "ممنوع تماماً على الحامل ابتداءً من الشهر الخامس، ولمن يعاني من قرحة المعدة أو حساسية للأسبرين."
         },
         "en": {
-          "resume_simple": "DIFAL is a strong NSAID pain reliever and anti-inflammatory for joint pain, arthritis, back pain, and painful periods.",
-          "conseil_cle": "ALWAYS take it WITH A MEAL and a full glass of water without chewing to protect your stomach lining.",
-          "alerte_securite": "STRICTLY FORBIDDEN from the 5th month of pregnancy, in stomach ulcer patients, or with aspirin allergy."
+          "resume_simple": "DIFAL is a strong NSAID pain reliever and anti-inflammatory for joint pain, severe back pain, and painful periods.",
+          "conseil_cle": "ALWAYS take it WITH A MEAL with a full glass of water without crushing to protect stomach lining.",
+          "alerte_securite": "STRICTLY FORBIDDEN from the 5th month of pregnancy, in active ulcers, or with aspirin allergy."
         }
       }
     },
@@ -250,151 +341,202 @@
       "nom_commercial": "IXOR",
       "dosage": "20 mg",
       "forme": "Comprimés effervescents",
-      "conditionnement": "Boîte de 7 et 14 comprimés effervescents",
+      "conditionnement": "Boîte de 7, 14 et 28 comprimés effervescents en tube",
       "image_box": "/images/meds/ixor-box.jpg",
-      "substance_active": {
-        "nom": "Oméprazole",
-        "quantite": "20 mg d'oméprazole par comprimé effervescent"
-      },
-      "classe_pharmaco_therapeutique": "Inhibiteur de la pompe à protons (réduit la sécrétion d'acide par l'estomac) - Code ATC : A02BC01",
+      "classe_pharmaco_therapeutique": "Inhibiteur de la pompe à protons (réduit la quantité d'acide produite par votre estomac) - Code ATC : A02BC01",
+      "statut_delivrance": "Tableau C (Liste II) - Sur ordonnance médicale",
       "titulaire_amm": "LABORATOIRES LAPROPHAN S.A.",
-      "fabricant": "Laprophan S.A. 21, Rue des Oudaya - Casablanca - Maroc",
-      "statut_delivrance": "Tableau C (Liste II)",
-      "indications_therapeutiques": [
-        "Traitement des symptômes du reflux gastro-oesophagien (brûlures et régurgitations acides).",
-        "Traitement des ulcères de la partie haute de l'intestin (duodénum) et de l'estomac.",
-        "Traitement et prévention des ulcères provoqués par les AINS (anti-inflammatoires).",
-        "Traitement et prévention des ulcères provoqués par Helicobacter pylori (avec antibiotiques).",
-        "Traitement d'un excès d'acide dans l'estomac dû au syndrome de Zollinger-Ellison.",
-        "Chez l'enfant de plus de 1 an et pesant au moins 10 kg : traitement des symptômes du reflux gastro-oesophagien et traitement des ulcères à Helicobacter pylori (à partir de 4 ans)."
-      ],
-      "posologie_et_mode_administration": {
-        "mode_administration": "Voie orale. Il est recommandé de prendre IXOR LE MATIN, de préférence au cours d'un repas. Les comprimés sont À DISSOUDRE dans un demi-verre d'eau et à prendre dans les 30 minutes.",
-        "utilisation_enfants": "Pour les enfants ou personnes ayant du mal à avaler : après dissolution dans l'eau, mélanger à un aliment légèrement acide tel que yaourt, jus d'orange ou compote de pommes.",
-        "posologies_adultes": [
-          "Symptômes de reflux acide (brûlures) : 10 mg à 20 mg une fois par jour pendant 4 à 8 semaines.",
-          "Ulcère du duodénum : 20 mg une fois par jour pendant 2 à 4 semaines.",
-          "Ulcère de l'estomac : 20 mg une fois par jour pendant 4 à 8 semaines.",
-          "Prévention des ulcères dus aux AINS : 20 mg une fois par jour.",
-          "Syndrome de Zollinger-Ellison : Dose initiale recommandée de 60 mg par jour."
+      "fabricant": "LAPROPHAN S.A. 21, Rue des Oudaya - Casablanca - Maroc (Code 160209F56360P150620)",
+      "date_revision_notice": "Janvier 2020",
+      "composition": {
+        "substance_active": "Oméprazole : 20 mg par comprimé effervescent (existe aussi dosé à 10 mg)",
+        "excipients": [
+          "Citrate monosodique anhydre",
+          "Sodium bicarbonate",
+          "Phosphate monosodique 2H2O",
+          "Phosphate disodique 2H2O",
+          "Aspartam",
+          "Saccharine sodique",
+          "Docusate de sodium",
+          "Crospovidone",
+          "Sodium benzoate",
+          "Siméthicone en dispersion",
+          "Arôme Peppermint",
+          "Alcool éthylique à 96%",
+          "Eau purifiée"
+        ],
+        "excipients_effet_notoire": [
+          "Aspartam (source de phénylalanine, contre-indiqué en cas de phénylcétonurie)",
+          "Sodium : IXOR 20 mg contient environ 765,7 mg de sodium par comprimé effervescent (et IXOR 10 mg contient 768,6 mg de sodium par comprimé). À prendre en compte impérativement chez les patients suivant un régime hyposodé ou désodé strict."
         ]
       },
+      "indications_therapeutiques": {
+        "adultes": [
+          "Reflux gastro-oesophagien (RGO) : Traitement des brûlures et régurgitations acides, et traitement de l'oesophagite par reflux.",
+          "Traitement des ulcères de la partie haute de votre intestin (ulcère duodénal) et de l'estomac (ulcère gastrique).",
+          "Traitement et prévention des ulcères de l'estomac et du duodénum provoqués par les AINS (anti-inflammatoires non stéroïdiens).",
+          "Traitement et prévention des ulcères provoqués par une infection par Helicobacter pylori (associé à des antibiotiques).",
+          "Traitement d'un excès d'acide dans l'estomac dû à une grosseur au niveau du pancréas (syndrome de Zollinger-Ellison)."
+        ],
+        "enfants_et_adolescents": [
+          "Enfants âgés de plus de 1 an et pesant au moins 10 kg : traitement des symptômes du reflux gastro-oesophagien (brûlures, remontées acides, régurgitations).",
+          "Enfants et adolescents âgés de plus de 4 ans : traitement et prévention des ulcères provoqués par Helicobacter pylori (associé à deux antibiotiques)."
+        ]
+      },
+      "posologie_et_mode_administration": {
+        "mode_administration": "Voie orale. Il est recommandé de prendre IXOR LE MATIN, de préférence au cours d'un repas. Les comprimés sont À DISSOUDRE dans un demi-verre d'eau et à prendre dans les 30 minutes.",
+        "utilisation_enfants_et_personnes_avec_difficultes": "Chez les enfants ou adultes ayant des difficultés pour avaler : après dissolution dans un demi-verre d'eau, mélanger à un aliment légèrement acide tel que yaourt, jus d'orange ou compote de pommes. À boire immédiatement.",
+        "remarque_barre_de_cassure": "La barre de cassure n'est pas destinée à briser le comprimé.",
+        "doses_recommandees": {
+          "symptomes_rgo_brulures_adultes": "10 mg à 20 mg une fois par jour pendant 4 à 8 semaines.",
+          "ulcere_duodenum": "20 mg une fois par jour pendant 2 semaines (renouvelable 2 semaines).",
+          "ulcere_estomac": "20 mg une fois par jour pendant 4 semaines (renouvelable 4 semaines).",
+          "ulceres_a_helicobacter_pylori": "20 mg deux fois par jour pendant 1 semaine en trithérapie avec amoxicilline et clarithromycine.",
+          "syndrome_zollinger_ellison": "Dose recommandée : 60 mg par jour.",
+          "enfants_rgo_des_1_an_et_10kg": "10 kg à 20 kg : 10 mg une fois par jour. Plus de 20 kg : 20 mg une fois par jour."
+        },
+        "oubli_de_dose": "Prenez-la dès que vous y pensez. Si vous êtes à proximité du moment de prendre la dose suivante, ne prenez pas la dose oubliée. Ne prenez pas de dose double.",
+        "surdosage": "Consultez immédiatement votre médecin ou votre pharmacien."
+      },
       "contre_indications_strictes": [
-        "Allergie à l'oméprazole ou à l'un des excipients.",
-        "Allergie aux autres inhibiteurs de la pompe à protons (pantoprazole, lansoprazole, rabéprazole, ésoméprazole).",
-        "Prise d'un médicament contenant du nelfinavir (traitement du VIH).",
-        "Phénylcétonurie (en raison de la présence d'aspartam)."
+        "Allergie (hypersensibilité) à l'oméprazole ou à l'un des autres composants.",
+        "Allergie à un autre inhibiteur de la pompe à protons (pantoprazole, lansoprazole, rabéprazole, ésoméprazole).",
+        "Prise d'un médicament contenant du nelfinavir (utilisé pour traiter l'infection par le VIH).",
+        "En raison de la présence d'aspartam : contre-indiqué en cas de phénylcétonurie."
       ],
       "mises_en_garde_et_precautions": [
-        "Teneur très élevée en sodium : IXOR 20 mg contient environ 765,7 mg de sodium par comprimé effervescent ! À prendre en compte impérativement chez les patients suivant un régime sans sel ou hyposodé strict.",
-        "Signes d'alerte devant conduire à une consultation médicale : perte de poids inexpliquée, vomissements répétés ou sanglants, difficultés à avaler, selles noires goudronneuses.",
-        "Risque de fracture ostéoporotique lors de traitements à doses élevées et au long cours (> 1 an).",
-        "Surveillance du magnésium sanguin en cas d'utilisation prolongée (> 3 mois)."
+        "Teneur en sodium très élevée : 765,7 mg de sodium par comprimé effervescent ! Attention absolue en cas de régime sans sel (hyposodé).",
+        "Signes d'alerte pouvant masquer une autre maladie : perte de poids sans raison, vomissements de nourriture ou de sang, selles noires teintées de sang, dysphagie.",
+        "Traitement au long cours (> 1 an) : risque de fracture de la hanche, du poignet ou des vertèbres.",
+        "Prise prolongée (> 3 mois) : risque de baisse du taux de magnésium dans le sang (fatigue, contractions musculaires involontaires, désorientation, vertiges).",
+        "Réaction cutanée : prévenir si éruption cutanée après traitement similaire ou au soleil."
       ],
+      "interactions_medicamenteuses": [
+        "Contre-indiqué : nelfinavir (VIH).",
+        "Informer le médecin si prise de : kétoconazole, itraconazole, posaconazole, voriconazole, digoxine, diazépam, phénytoïne, anticoagulants (warfarine), rifampicine, atazanavir, tacrolimus, millepertuis, cilostazol, saquinavir, clopidogrel, erlotinib, méthotrexate."
+      ],
+      "grossesse_et_allaitement": {
+        "grossesse": "Si vous êtes enceinte ou planifiez une grossesse, demandez conseil à votre médecin ou pharmacien. L'oméprazole peut être utilisé pendant la grossesse si nécessaire.",
+        "allaitement": "L'oméprazole est excrété dans le lait maternel mais il est peu probable qu'il y ait une influence sur l'enfant lorsqu'il est utilisé à doses thérapeutiques."
+      },
+      "effets_sur_aptitude_a_conduire": "IXOR n'est pas susceptible d'entraîner des effets sur l'aptitude à conduire. Des effets secondaires tels que des étourdissements et des troubles visuels peuvent se produire. Si c'est le cas, ne conduisez pas.",
       "effets_indesirables": {
+        "alertes_graves_arret_immediat": [
+          "Apparition soudaine d'une respiration sifflante, gonflement des lèvres/langue/gorge, éruptions cutanées, perte de connaissance ou difficultés à avaler (réactions allergiques graves).",
+          "Rougeurs de la peau avec des bulles ou une desquamation (syndrome de Stevens-Johnson, nécrolyse épidermique toxique / Lyell).",
+          "Jaunisse, urines foncées et fatigue (atteinte hépatique sévère)."
+        ],
         "frequents": [
           "Maux de tête",
-          "Troubles intestinaux : diarrhée, douleurs à l'estomac, constipation, flatulence, nausées, vomissements",
+          "Effets gastro-intestinaux : diarrhée, douleurs à l'estomac, constipation, flatulence, nausées, vomissements",
           "Polypes bénins dans l'estomac"
         ],
         "peu_frequents_et_rares": [
           "Gonflement des pieds et des chevilles",
-          "Insomnie, étourdissements, fourmillements, somnolence, vertiges",
-          "Bouche sèche, altération du goût",
-          "Éruptions cutanées, démangeaisons",
+          "Troubles du sommeil (insomnie)",
+          "Étourdissements, fourmillements, somnolence, vertiges",
+          "Sécheresse buccale, inflammation de l'intérieur de la bouche, altération du goût",
+          "Infection de l'intestin liée à un champignon (muguet gastro-intestinal)",
           "Baisse du sodium ou du magnésium dans le sang",
-          "Atteinte hépatique avec jaunisse (peau et yeux jaunes)",
-          "Réactions allergiques sévères (gonflement de la gorge, difficultés à respirer)"
+          "Éruptions cutanées, démangeaisons, chute de cheveux, photosensibilité",
+          "Douleurs articulaires ou musculaires",
+          "Problèmes rénaux sévères (néphrite interstitielle)",
+          "Diminution du nombre de cellules du sang (globules blancs, plaquettes)"
         ]
       },
-      "conditions_conservation": "Ne pas dépasser 30°C. Conserver le tube bien fermé à l'abri de la chaleur et de l'humidité.",
+      "conditions_conservation": "Conserver à température inférieure à 30°C. Tube à conserver bien fermé à l'abri de la chaleur et de l'humidité. Tenir hors de la portée et de la vue des enfants.",
       "explications_mascotte": {
         "fr": {
-          "resume_simple": "IXOR est un comprimé effervescent à l'oméprazole qui stoppe la production d'acide dans l'estomac pour soigner le reflux et les ulcères.",
-          "conseil_cle": "Dissolvez le comprimé effervescent dans un demi-verre d'eau LE MATIN au cours du repas.",
-          "alerte_securite": "ATTENTION SEL : contient 765 mg de sodium par comprimé (déconseillé si vous avez un régime sans sel strict). Ne pas associer au nelfinavir."
+          "resume_simple": "IXOR est un comprimé effervescent à l'oméprazole qui stoppe l'acidité dans l'estomac pour guérir le reflux et les ulcères.",
+          "conseil_cle": "Faites dissoudre le comprimé dans un demi-verre d'eau LE MATIN au cours du repas.",
+          "alerte_securite": "ATTENTION AU SEL : contient 765 mg de sodium par comprimé. Contre-indiqué en cas de phénylcétonurie et avec le nelfinavir."
         },
         "darija": {
-          "resume_simple": "IXOR dwa fowwar (effervescent) fih l'oméprazole kay-7bess l-7mouda f l-ma3da w kay-dawi l-gar7a w l-7riq.",
-          "conseil_cle": "Dwwb l-7abba l-fowwara f ness kass d l-ma F S-SBA7 m3a l-ftor w sherbou f l-blasa.",
-          "alerte_securite": "Rodd balk m3a L-MEL7A : fih 765 mg dyal sodium f kolla 7abba (ila katdir réjime bla mel7a). Mamnou3 m3a dwa nelfinavir dyal l-VIH."
+          "resume_simple": "إيكسور دوا فوار فيه لوميبرازول كيحبس الحموضة ف المعدة وكيداوي القرحة والحريق.",
+          "conseil_cle": "ذوب الحبة الفوارة ف نص كاس د الما ف الصباح مع الفطور.",
+          "alerte_securite": "رد بالك مع الملحة : فيه سبعمية وخمسة وستين ميليغرام ديال الصوديوم ف كل حبة. ممنوع مع دوا نيلفينافير ديال السيدا."
         },
         "ar": {
-          "resume_simple": "إيكسور (IXOR) أقراص فوارة تحتوي على أوميبرازول تقلل حموضة المعدة وتعالج الارتجاع وقرحة المعدة.",
-          "conseil_cle": "قم بإذابة القرص الفوار في نصف كأس ماء صباحاً مع وجبة الإفطار واشربه خلال 30 دقيقة.",
-          "alerte_securite": "تحذير من الملح: يحتوي على 765 ملغ صوديوم بالقرص الواحد (انتبه إذا كنت تتبع حمية خالية من الملح). ممنوع مع دواء نيلفينافير."
+          "resume_simple": "إيكسور أقراص فوارة بأوميبرازول تقلل حموضة المعدة وتعالج ارتجاع المريء وقرحة المعدة.",
+          "conseil_cle": "قم بإذابة القرص الفوار في نصف كأس ماء صباحاً مع وجبة الإفطار.",
+          "alerte_securite": "تحذير شديد من الملح: يحتوي على سبعمائة وخمسة وستين مليغراماً من الصوديوم بكل قرص. ممنوع لمرضى الفينيل كيتونوريا ومع دواء نيلفينافير."
         },
         "en": {
-          "resume_simple": "IXOR is an effervescent omeprazole tablet that reduces stomach acid secretion to treat reflux and ulcers.",
-          "conseil_cle": "Dissolve the effervescent tablet in half a glass of water IN THE MORNING during breakfast.",
-          "alerte_securite": "HIGH SODIUM WARNING: contains 765 mg of sodium per tablet (caution if on low-salt diet). Contraindicated with nelfinavir."
+          "resume_simple": "IXOR is an effervescent omeprazole tablet that reduces gastric acid production to heal reflux and ulcers.",
+          "conseil_cle": "Dissolve the effervescent tablet in half a glass of water IN THE MORNING with breakfast.",
+          "alerte_securite": "HIGH SODIUM WARNING: contains 765 mg of sodium per tablet. Contraindicated in phenylketonuria and with nelfinavir."
         }
       }
     },
     {
       "id": "magfil-plus",
       "nom_commercial": "MAGFIL Plus",
-      "dosage": "Magnésium 375 mg + Vit B6 (2 mg) + Vit B2 (1,4 mg)",
+      "dosage": "Magnésium 375 mg + Vitamine B6 2 mg + Vitamine B2 1,4 mg",
       "forme": "Comprimés effervescents",
-      "conditionnement": "Boîte de 10 et 20 comprimés effervescents - Arôme Citron",
+      "conditionnement": "Boîte de 10 et 20 comprimés effervescents - Arôme Citron, Sans sucre, Sans gluten",
       "image_box": "/images/meds/magfil-box.jpg",
-      "substance_active": {
-        "nom": "Magnésium, Vitamine B6 et Vitamine B2",
-        "quantite": "Magnésium : 375 mg (100% AJR) | Vitamine B6 : 2 mg (100% AJR) | Vitamine B2 : 1,4 mg (100% AJR)"
+      "classe_pharmaco_therapeutique": "Complément Alimentaire (Détente, Équilibre physique et intellectuel). Mention légale obligatoire : 'Complément Alimentaire n'est pas un médicament'.",
+      "titulaire_amm": "Produit de PHARMED / BIOFHARMED - Maroc (Sous agrément ONSSA N° CAPV.18.83.24 / Certificat d'enregistrement Ministère de la santé N° 20223211670/V1/CA/DPS/DMP/18)",
+      "fabricant": "BIOFHARMED, Zone Industrielle AL LOT 89 RDC, El Mansouria, Benslimane - Maroc",
+      "composition": {
+        "actifs": [
+          { "nom": "Magnésium", "dose": "375 mg", "ajr": "100%" },
+          { "nom": "Vitamine B6", "dose": "2 mg", "ajr": "100%" },
+          { "nom": "Vitamine B2", "dose": "1,4 mg", "ajr": "100%" }
+        ],
+        "excipients": [
+          "Régulateur d'acidité : Acide citrique",
+          "Bicarbonate de sodium",
+          "Édulcorant : Sorbitol, Saccharine",
+          "Aromatisant : Arôme Citron",
+          "Agent de charge : Talc, Silice colloïdale, Riboflavine"
+        ]
       },
-      "classe_pharmaco_therapeutique": "Complément alimentaire (Détente, Équilibre physique et intellectuel). Mention légale obligatoire : 'Complément Alimentaire n'est pas un médicament'.",
-      "titulaire_amm": "BIOFHARMED - Maroc (Sous agrément ONSSA N° CAPV.18.83.24 / Enregistrement Ministère de la santé)",
-      "fabricant": "BIOFHARMED, Zone Industrielle Al Lot 89 RDC, El Mansouria, Benslimane - Maroc",
-      "statut_delivrance": "Vente libre (Complément alimentaire)",
       "indications_therapeutiques": [
-        "Permet un apport supplémentaire en magnésium et vitamines B6 / B2 en cas de :",
-        "Effort physique important.",
-        "Activité intellectuelle intense.",
-        "Surmenage, fatigue et stress.",
-        "Période de croissance chez l'enfant et l'adolescent."
+        "Riche en magnésium et vitamines B6/B2, permet un apport supplémentaire en cas de :",
+        "Effort physique.",
+        "Activité intellectuelle.",
+        "Surmenage, stress.",
+        "Croissance chez l'enfant et l'adolescent."
       ],
       "posologie_et_mode_administration": {
-        "mode_administration": "Voie orale. 1 comprimé effervescent par jour à dissoudre dans un verre d'eau. Bien refermer le tube après chaque utilisation.",
-        "enfants": "Un demi-comprimé effervescent par jour pour les enfants suffit.",
-        "remarque": "Un léger dépôt au fond du verre est tout à fait normal."
+        "mode_emploi": "1 comprimé effervescent par jour dilué dans un verre d'eau.",
+        "conseils_utilisation": "Prendre 1 comprimé effervescent par jour, à dissoudre dans un verre d'eau. Un demi-comprimé effervescent pour les enfants suffit. Bien refermer le tube après chaque utilisation. Un léger dépôt au fond du verre est normal."
       },
       "contre_indications_strictes": [
-        "Hypersensibilité ou allergie à l'un des composants ou excipients.",
-        "Insuffisance rénale sévère (précaution d'usage générale pour le magnésium)."
+        "Hypersensibilité ou allergie connue à l'un des ingrédients.",
+        "Insuffisance rénale sévère (précaution usuelle liée à l'apport en magnésium)."
       ],
       "mises_en_garde_et_precautions": [
         "Ne peut remplacer une alimentation variée et équilibrée et un mode de vie sain.",
-        "Il est recommandé de respecter les doses conseillées (1 comprimé/jour max).",
+        "Il est recommandé de respecter les doses conseillées.",
         "Une consommation excessive peut avoir des effets laxatifs.",
-        "Sans sucre et sans gluten. Contient du sorbitol, de la saccharine et du bicarbonate de sodium.",
-        "Tenir hors de portée des jeunes enfants. Conserver dans un endroit frais et sec."
+        "Tenir hors de portée des jeunes enfants."
       ],
-      "effets_indesirables": {
-        "principaux": [
-          "Effets laxatifs ou troubles digestifs légers en cas de surdosage ou sensibilité intestinale"
-        ]
-      },
-      "conditions_conservation": "Conserver dans un endroit frais et sec. Bien refermer le tube.",
+      "effets_indesirables": [
+        "Effets laxatifs légers ou ballonnements en cas de surdosage ou sensibilité intestinale"
+      ],
+      "conditions_conservation": "Conserver dans un endroit frais et sec. Bien refermer le tube après usage.",
       "explications_mascotte": {
         "fr": {
-          "resume_simple": "MAGFIL Plus est un complément alimentaire en magnésium et vitamines B pour réduire la fatigue, le stress et équilibrer le corps.",
+          "resume_simple": "MAGFIL Plus est un complément alimentaire de magnésium et vitamines B pour combattre la fatigue, le stress et redonner de l'énergie.",
           "conseil_cle": "Prenez 1 comprimé effervescent par jour dissous dans un verre d'eau (1/2 comprimé pour les enfants).",
-          "alerte_securite": "Ceci est un complément alimentaire, pas un médicament. Ne dépassez pas 1 comprimé par jour (risque d'effet laxatif)."
+          "alerte_securite": "Ce n'est pas un médicament. Ne dépassez pas la dose (risque d'effet laxatif)."
         },
         "darija": {
-          "resume_simple": "MAGFIL Plus compléman ghida'i fih l-magnésium w l-vitamine B bash y-7ayed l-3ya, s-stress w y-3ti t-taqa l d-dat.",
-          "conseil_cle": "Khoudd 7abba we7da fowwara f n-nhar dwwbha f kass d l-ma (w ness 7abba l d-drari s-sghar).",
-          "alerte_securite": "Hada compléman ghida'i machi dwa. Matfoutsh 7abba we7da f n-nhar bash ma y-dirsh lik l-jeryan (effet laxatif)."
+          "resume_simple": "ماجفيل بلس مكمل غذائي فيه الماغنيزيوم وفيتامين ب باش يحيد العيا والستريس ويعطي الطاقة.",
+          "conseil_cle": "خد حبة وحدة فوارة ف النهار ذوبها ف كاس د الما (ونص حبة للدراري الصغار).",
+          "alerte_securite": "هذا مكمل غذائي ماشي دوا. ما تفوتش حبة وحدة ف النهار باش ما يديرش ليك الجريان."
         },
         "ar": {
-          "resume_simple": "ماجفيل بلس (MAGFIL Plus) مكمل غذائي بالماغنيسيوم وفيتامين ب للتخلص من التعب والإرهاق والتوتر ودعم التوازن البدني والذهني.",
+          "resume_simple": "ماجفيل بلس مكمل غذائي بالماغنيسيوم وفيتامينات ب للتخلص من التعب والإرهاق ودعم التوازن البدني والذهني.",
           "conseil_cle": "تناول قرصاً واحداً فوّاراً يومياً مذاباً في كأس ماء (ونصف قرص للأطفال).",
-          "alerte_securite": "هذا مكمل غذائي وليس دواء. لا تتجاوز قرصاً واحداً في اليوم لتجنب اضطرابات الجهاز الهضمي أو الإسهال."
+          "alerte_securite": "هذا مكمل غذائي وليس دواء. لا تتجاوز الجرعة الموصى بها لتجنب الإسهال أو اضطرابات الأمعاء."
         },
         "en": {
-          "resume_simple": "MAGFIL Plus is a magnesium and vitamin B dietary supplement designed to reduce fatigue, stress, and promote mental and physical balance.",
-          "conseil_cle": "Take 1 effervescent tablet daily dissolved in a glass of water (half a tablet for children).",
-          "alerte_securite": "This is a dietary supplement, not a medicine. Do not exceed 1 tablet per day (may cause mild laxative effects)."
+          "resume_simple": "MAGFIL Plus is a dietary supplement with magnesium and B vitamins to reduce fatigue, stress, and restore balance.",
+          "conseil_cle": "Take 1 effervescent tablet daily dissolved in a glass of water (half a tablet for kids).",
+          "alerte_securite": "This is a dietary supplement, not a medicine. Do not exceed the recommended dose (may cause laxative effect)."
         }
       }
     }
