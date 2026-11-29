@@ -78,7 +78,7 @@ export class TranslatorAgent {
         {
           title: isDarija ? 'المادة الفعالة' : isArabic ? 'المادة الفعالة' : isEnglish ? 'Active Substance' : 'Substance Active',
           desc: activeSubstance,
-          icon: 'shield-check',
+          icon: 'shield',
         },
       ],
       composition: {
