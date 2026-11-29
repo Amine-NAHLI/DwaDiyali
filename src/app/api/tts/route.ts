@@ -10,12 +10,88 @@ const ELEVENLABS_VOICE_ID = 'IKne3meq5aSn9XLyUdCD';
 // 'nova' is cheerful, active, smiling and energetic (matches the Maple voice style in the ChatGPT app)
 const OPENAI_VOICE = 'nova';
 
+// Algorithmic number-to-words converter for Arabic/Darija voice synthesis
+function numberToArabicWords(num: number, isDarija: boolean = true): string {
+  if (num === 0) return isDarija ? 'زيرو' : 'صفر';
+  if (num === 1) return isDarija ? 'واحد' : 'واحد';
+  if (num === 2) return isDarija ? 'جوج' : 'اثنان';
+
+  const onesDarija = ['', 'واحد', 'جوج', 'تلاتة', 'ربعة', 'خمسة', 'ستة', 'سبعة', 'تمنية', 'تسعود'];
+  const onesAr = ['', 'واحد', 'اثنان', 'ثلاثة', 'أربعة', 'خمسة', 'ستة', 'سبعة', 'ثمانية', 'تسعة'];
+  const tensDarija = ['', 'عشرة', 'عشرين', 'تلاتين', 'ربعين', 'خمسين', 'ستين', 'سبعين', 'تمانين', 'تسعين'];
+  const tensAr = ['', 'عشرة', 'عشرون', 'ثلاثون', 'أربعون', 'خمسون', 'ستون', 'سبعون', 'ثمانون', 'تسعون'];
+  const hundreds = ['', 'مية', 'ميتين', 'تلت مية', 'ربع مية', 'خمس مية', 'ست مية', 'سبع مية', 'تمن مية', 'تسع مية'];
+  const hundredsAr = ['', 'مئة', 'مئتان', 'ثلاثمائة', 'أربعمائة', 'خمسمائة', 'ستمائة', 'سبعمائة', 'ثمانمائة', 'تسعمائة'];
+
+  const ones = isDarija ? onesDarija : onesAr;
+  const tens = isDarija ? tensDarija : tensAr;
+  const hList = isDarija ? hundreds : hundredsAr;
+
+  if (num <= 9) return ones[num];
+  if (num === 10) return tens[1];
+  if (num === 11) return isDarija ? 'حداش' : 'أحد عشر';
+  if (num === 12) return isDarija ? 'طناش' : 'اثنا عشر';
+  if (num >= 13 && num <= 19) {
+    const o = num % 10;
+    return isDarija ? `${ones[o]}طاش` : `${ones[o]}ة عشر`;
+  }
+  if (num >= 20 && num <= 99) {
+    const o = num % 10;
+    const t = Math.floor(num / 10);
+    return o === 0 ? tens[t] : `${ones[o]} و${tens[t]}`;
+  }
+  if (num >= 100 && num <= 999) {
+    const h = Math.floor(num / 100);
+    const rem = num % 100;
+    return rem === 0 ? hList[h] : `${hList[h]} و${numberToArabicWords(rem, isDarija)}`;
+  }
+  if (num >= 1000 && num < 2000) {
+    const rem = num % 1000;
+    return rem === 0 ? (isDarija ? 'ألف' : 'ألف') : `ألف و${numberToArabicWords(rem, isDarija)}`;
+  }
+  return String(num);
+}
+
 function normalizeSpeechText(rawText: string, language: string): string {
   let text = rawText.trim();
 
   if (language === 'darija' || language === 'ar') {
-    // 1. Transliterate brand names written in Latin into natural Arabic script BEFORE stripping Latin
+    const isDarija = language === 'darija';
+
+    // 1. Core medical acronyms into natural Arabic
+    text = text.replace(/\bRGO\b/gi, 'ارتجاع المريء');
+    text = text.replace(/\bAINS\b/gi, 'مضادات الالتهاب');
+    text = text.replace(/\bIPP\b/gi, 'مضادات الحموضة');
+    text = text.replace(/\bVIH\b/gi, 'فيروس نقص المناعة');
+    text = text.replace(/\bSAMU\b/gi, 'الإسعاف الطبي');
+
+    // 2. Dynamic conversion of any dosage number (e.g. 500 mg, 20 mg, 875 mg, 1g...)
+    text = text.replace(/\b(\d+)\s*(mg|ملغ|ميليغرام)\b/gi, (_, n) => {
+      return `${numberToArabicWords(parseInt(n, 10), isDarija)} ميليغرام`;
+    });
+
+    text = text.replace(/\b(\d+)\s*(g|غرام)\b/gi, (_, n) => {
+      const val = parseInt(n, 10);
+      return val === 1 ? 'غرام واحد' : val === 2 ? (isDarija ? 'جوج غرام' : 'غرامان') : `${numberToArabicWords(val, isDarija)} غرام`;
+    });
+
+    text = text.replace(/\b(\d+)\s*(ml|ميليلتر)\b/gi, (_, n) => {
+      return `${numberToArabicWords(parseInt(n, 10), isDarija)} ميليلتر`;
+    });
+
+    text = text.replace(/\b(\d+)\s*(h|ساعة)\b/gi, (_, n) => {
+      const val = parseInt(n, 10);
+      return `${numberToArabicWords(val, isDarija)} ساعة`;
+    });
+
+    text = text.replace(/\b141\b/g, isDarija ? 'مية وواحد وأربعين' : 'مئة وواحد وأربعين');
+    text = text.replace(/\b112\b/g, isDarija ? 'مية واطناش' : 'مئة واثنا عشر');
+    text = text.replace(/\b15\b/g, isDarija ? 'خمسطاش' : 'خمسة عشر');
+
+    // 3. Brand names transliteration to avoid spelling out English letters
     const brandMap: Record<string, string> = {
+      dwadiyali: 'دوا ديالي',
+      'dwa diyali': 'دوا ديالي',
       raciper: 'راسيبر',
       effipred: 'إيفيبريد',
       difal: 'ديفال',
@@ -45,57 +121,8 @@ function normalizeSpeechText(rawText: string, language: string): string {
       text = text.replace(reg, arabic);
     }
 
-    // 2. Remove Latin parentheses like (RACIPER), (DIFAL), (EFFIPRED)
+    // 4. Remove Latin parentheses like (RACIPER), (DIFAL), (EFFIPRED)
     text = text.replace(/\([A-Za-z0-9\s-]+\)/g, '');
-
-    // 3. Normalize technical acronyms into Arabic
-    text = text.replace(/\bRGO\b/gi, 'ارتجاع المريء');
-    text = text.replace(/\bAINS\b/gi, 'مضادات الالتهاب');
-    text = text.replace(/\bIPP\b/gi, 'مضادات الحموضة');
-    text = text.replace(/\bVIH\b/gi, 'فيروس نقص المناعة');
-
-    // 4. Normalize dosages and numbers to spoken Arabic words
-    if (language === 'darija') {
-      text = text.replace(/\b20\s*mg\b/gi, 'عشرين ميليغرام');
-      text = text.replace(/\b40\s*mg\b/gi, 'أربعين ميليغرام');
-      text = text.replace(/\b50\s*mg\b/gi, 'خمسين ميليغرام');
-      text = text.replace(/\b100\s*mg\b/gi, 'مية ميليغرام');
-      text = text.replace(/\b500\s*mg\b/gi, 'خمسمية ميليغرام');
-      text = text.replace(/\b1000\s*mg\b/gi, 'ألف ميليغرام');
-      text = text.replace(/\b1\s*g\b/gi, 'غرام واحد');
-      text = text.replace(/\b43\s*mg\b/gi, 'ثلاثة وأربعين ميليغرام');
-      text = text.replace(/\b765\s*mg\b/gi, 'سبعمية وخمسة وستين ميليغرام');
-      text = text.replace(/\b375\s*mg\b/gi, 'ثلاثمية وخمسة وسبعين ميليغرام');
-      text = text.replace(/\b43\s*ملغ\b/g, 'ثلاثة وأربعين ميليغرام');
-      text = text.replace(/\b765\s*ملغ\b/g, 'سبعمية وخمسة وستين ميليغرام');
-      text = text.replace(/\b20\s*ملغ\b/g, 'عشرين ميليغرام');
-      text = text.replace(/\b40\s*ملغ\b/g, 'أربعين ميليغرام');
-      text = text.replace(/\b50\s*ملغ\b/g, 'خمسين ميليغرام');
-      text = text.replace(/\b500\s*ملغ\b/g, 'خمسمية ميليغرام');
-      text = text.replace(/\b1000\s*ملغ\b/g, 'ألف ميليغرام');
-      text = text.replace(/\b24h\b/gi, 'أربعة وعشرين ساعة');
-      text = text.replace(/\b141\b/g, 'مية وواحد وأربعين');
-    } else {
-      text = text.replace(/\b20\s*mg\b/gi, 'عشرون مليغراماً');
-      text = text.replace(/\b40\s*mg\b/gi, 'أربعون مليغراماً');
-      text = text.replace(/\b50\s*mg\b/gi, 'خمسون مليغراماً');
-      text = text.replace(/\b100\s*mg\b/gi, 'مئة مليغرام');
-      text = text.replace(/\b500\s*mg\b/gi, 'خمسمائة مليغرام');
-      text = text.replace(/\b1000\s*mg\b/gi, 'ألف مليغرام');
-      text = text.replace(/\b1\s*g\b/gi, 'غرام واحد');
-      text = text.replace(/\b43\s*mg\b/gi, 'ثلاثة وأربعون مليغراماً');
-      text = text.replace(/\b765\s*mg\b/gi, 'سبعمائة وخمسة وستون مليغراماً');
-      text = text.replace(/\b375\s*mg\b/gi, 'ثلاثمائة وخمسة وسبعون مليغراماً');
-      text = text.replace(/\b43\s*ملغ\b/g, 'ثلاثة وأربعون مليغراماً');
-      text = text.replace(/\b765\s*ملغ\b/g, 'سبعمائة وخمسة وستون مليغراماً');
-      text = text.replace(/\b20\s*ملغ\b/g, 'عشرون مليغراماً');
-      text = text.replace(/\b40\s*ملغ\b/g, 'أربعون مليغراماً');
-      text = text.replace(/\b50\s*ملغ\b/g, 'خمسون مليغراماً');
-      text = text.replace(/\b500\s*ملغ\b/g, 'خمسمائة مليغرام');
-      text = text.replace(/\b1000\s*ملغ\b/g, 'ألف مليغرام');
-      text = text.replace(/\b24h\b/gi, 'أربع وعشرون ساعة');
-      text = text.replace(/\b141\b/g, 'مئة وواحد وأربعين');
-    }
 
     // Replace any remaining `ملغ` with `ميليغرام`
     text = text.replace(/ملغ/g, 'ميليغرام');

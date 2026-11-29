@@ -7,6 +7,7 @@ import { SupportedLanguage } from '@/types/medication';
 import { UI_STRINGS } from '@/lib/medication-i18n';
 import { audioManager } from '@/lib/audio';
 import { orchestrator } from '@/services/agents/orchestrator';
+import { safetyAgent, GLOBAL_EMERGENCY_DIRECTORY } from '@/services/agents/safety-agent';
 
 // Modular Notice Components
 import NoticeHero from '@/components/notice/NoticeHero';
@@ -18,17 +19,7 @@ import NoticeModal from '@/components/notice/NoticeModal';
 import NoticeNotFound from '@/components/notice/NoticeNotFound';
 import { FileText } from 'lucide-react';
 
-const EMERGENCY_SERVICES: Record<string, CountryEmergency> = {
-  MA: { code: 'MA', country: 'Maroc', flag: '🇲🇦', number: '141', service: 'SAMU / Urgences Médicales' },
-  FR: { code: 'FR', country: 'France', flag: '🇫🇷', number: '15', service: 'SAMU France (ou 112)' },
-  DZ: { code: 'DZ', country: 'Algérie', flag: '🇩🇿', number: '14', service: 'Protection Civile (ou 1548)' },
-  TN: { code: 'TN', country: 'Tunisie', flag: '🇹🇳', number: '190', service: 'SAMU Tunisie' },
-  BE: { code: 'BE', country: 'Belgique', flag: '🇧🇪', number: '112', service: 'Aide Médicale Urgente' },
-  CA: { code: 'CA', country: 'Canada', flag: '🇨🇦', number: '911', service: 'Urgences Générales' },
-  US: { code: 'US', country: 'États-Unis', flag: '🇺🇸', number: '911', service: 'Emergency' },
-  ES: { code: 'ES', country: 'Espagne', flag: '🇪🇸', number: '112', service: 'Emergencias 112' },
-  DEFAULT: { code: 'INT', country: 'International', flag: '🌐', number: '112', service: "Numéro d'Urgence Européen / International" },
-};
+const EMERGENCY_SERVICES: Record<string, CountryEmergency> = GLOBAL_EMERGENCY_DIRECTORY;
 
 function NoticeDetailContent() {
   const params = useParams();
@@ -38,10 +29,26 @@ function NoticeDetailContent() {
   const activeLang: SupportedLanguage = language || 'darija';
   const ui = UI_STRINGS[activeLang] || UI_STRINGS.fr;
 
+  const [sessionMed, setSessionMed] = useState<any>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      try {
+        const stored = sessionStorage.getItem('current_medication');
+        if (stored) {
+          const parsed = JSON.parse(stored);
+          if (parsed?.id?.toLowerCase() === medId.toLowerCase()) {
+            setSessionMed(parsed);
+          }
+        }
+      } catch {}
+    }
+  }, [medId]);
+
   // Master Orchestration Pipeline
   const orchestration = useMemo(() => {
-    return orchestrator.orchestrate(medId, activeLang, 'MA');
-  }, [medId, activeLang]);
+    return orchestrator.orchestrate(medId, activeLang, 'MA', sessionMed);
+  }, [medId, activeLang, sessionMed]);
 
   // Audio State & Explanations
   const [isSpeaking, setIsSpeaking] = useState(false);

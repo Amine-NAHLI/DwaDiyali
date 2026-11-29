@@ -113,6 +113,15 @@ export interface UIStrings {
   copied: string;
   downloadNotice: string;
   viewOriginalNotice: string;
+  listenSectionMechanism: string;
+  listenSectionDosage: string;
+  listenSectionSafety: string;
+  listenSectionFaq: string;
+  reListen: string;
+  productCard: string;
+  morningLabel: string;
+  noonLabel: string;
+  nightLabel: string;
   tabs: {
     composition: string;
     indications: string;
@@ -172,6 +181,15 @@ export const UI_STRINGS: Record<SupportedLanguage, UIStrings> = {
     copied: 'تم النسخ !',
     downloadNotice: 'تيليشارجي النشرة',
     viewOriginalNotice: 'الورقة الرسمية الأصلية (الورقية)',
+    listenSectionMechanism: 'شرح ليا كيفاش كيخدم الدوا بالصوت',
+    listenSectionDosage: 'شرح ليا أوقات الشريب بالصوت',
+    listenSectionSafety: 'شرح ليا موانع الاستعمال والمخاطر بالصوت',
+    listenSectionFaq: 'شرح ليا نصائح الحياة اليومية بالصوت',
+    reListen: 'عاود سمع',
+    productCard: 'بطاقة الدوا',
+    morningLabel: 'الصباح 08:00',
+    noonLabel: 'الظهر 12:30',
+    nightLabel: 'الليل 20:00 (نعاس)',
     tabs: {
       composition: '1. التركيبة والمواد الفعالة',
       indications: '2. دواعي الاستعمال المرخصة',
@@ -229,6 +247,15 @@ export const UI_STRINGS: Record<SupportedLanguage, UIStrings> = {
     copied: 'تم النسخ!',
     downloadNotice: 'تحميل النشرة (PDF / ملف)',
     viewOriginalNotice: 'النشرة الرسمية الأصلية (الورقية)',
+    listenSectionMechanism: 'استمع لشرح مفعول الدواء',
+    listenSectionDosage: 'استمع لشرح مواعيد الجرعات',
+    listenSectionSafety: 'استمع لشرح موانع الاستعمال والمخاطر',
+    listenSectionFaq: 'استمع لشرح نصائح الحياة اليومية',
+    reListen: 'إعادة الاستماع',
+    productCard: 'بطاقة الدواء',
+    morningLabel: 'الصباح 08:00',
+    noonLabel: 'الظهر 12:30',
+    nightLabel: 'المساء 20:00 (النوم)',
     tabs: {
       composition: '1. التركيب والمواد الفعالة',
       indications: '2. دواعي الاستعمال العلاجية',
@@ -286,6 +313,15 @@ export const UI_STRINGS: Record<SupportedLanguage, UIStrings> = {
     copied: 'Copié !',
     downloadNotice: 'Télécharger la notice (Document)',
     viewOriginalNotice: 'Notice Officielle Intégrale (Format Papier)',
+    listenSectionMechanism: "Écouter l'explication du mécanisme",
+    listenSectionDosage: "Écouter l'explication des prises",
+    listenSectionSafety: "Écouter l'explication des risques",
+    listenSectionFaq: 'Écouter les conseils du quotidien',
+    reListen: 'Réécouter',
+    productCard: 'Fiche Produit',
+    morningLabel: 'Matin 08:00',
+    noonLabel: 'Midi 12:30',
+    nightLabel: 'Soir 20:00 (Nuit)',
     tabs: {
       composition: '1. Formule & Composition Moléculaire',
       indications: '2. Indications Thérapeutiques Validées (AMM)',
@@ -343,6 +379,15 @@ export const UI_STRINGS: Record<SupportedLanguage, UIStrings> = {
     copied: 'Copied!',
     downloadNotice: 'Download Official Leaflet',
     viewOriginalNotice: 'Original Package Leaflet (Paper Sheet)',
+    listenSectionMechanism: 'Listen to mechanism explanation',
+    listenSectionDosage: 'Listen to dosage schedule',
+    listenSectionSafety: 'Listen to safety warnings',
+    listenSectionFaq: 'Listen to lifestyle advice',
+    reListen: 'Listen again',
+    productCard: 'Product Sheet',
+    morningLabel: 'Morning 08:00',
+    noonLabel: 'Noon 12:30',
+    nightLabel: 'Evening 20:00 (Night)',
     tabs: {
       composition: '1. Formula & Molecular Composition',
       indications: '2. Approved Therapeutic Indications (AMM)',

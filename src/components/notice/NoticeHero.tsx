@@ -143,7 +143,7 @@ export default function NoticeHero({
               </button>
               <div className="px-3 py-1 rounded-xl bg-white border border-slate-200/90 text-slate-600 font-semibold text-xs flex items-center gap-1.5 shadow-2xs">
                 <Activity className="size-3 text-blue-600" />
-                <span>{activeLang === 'darija' ? 'بطاقة الدوا' : activeLang === 'ar' ? 'بطاقة الدواء' : 'Fiche Produit'}</span>
+                <span>{ui.productCard}</span>
               </div>
             </div>
 
@@ -184,7 +184,7 @@ export default function NoticeHero({
                   className="text-[11px] font-bold text-slate-600 hover:text-slate-900 flex items-center gap-1 cursor-pointer transition-colors"
                 >
                   <Volume2 className="size-3.5 text-blue-600" />
-                  <span>{activeLang === 'darija' ? 'عاود سمع' : activeLang === 'ar' ? 'إعادة الاستماع' : 'Réécouter'}</span>
+                  <span>{ui.reListen}</span>
                 </button>
               </div>
 

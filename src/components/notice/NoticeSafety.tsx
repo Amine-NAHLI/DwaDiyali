@@ -95,13 +95,7 @@ export default function NoticeSafety({
             >
               <Volume2 className="size-4 text-red-400" />
               <span>
-                {isSafetySpeaking
-                  ? ui.stopExplain
-                  : activeLang === 'darija'
-                  ? 'شرح ليا موانع الاستعمال والمخاطر بالصوت'
-                  : activeLang === 'ar'
-                  ? 'استمع لشرح موانع الاستعمال والمخاطر'
-                  : "Écouter l'explication des risques"}
+                {isSafetySpeaking ? ui.stopExplain : ui.listenSectionSafety}
               </span>
             </button>
           </div>

@@ -63,13 +63,7 @@ export default function NoticeMechanism({
             >
               <Volume2 className="size-4 text-blue-600" />
               <span>
-                {isMechanismSpeaking
-                  ? ui.stopExplain
-                  : activeLang === 'darija'
-                  ? 'شرح ليا كيفاش كيخدم الدوا بالصوت'
-                  : activeLang === 'ar'
-                  ? 'استمع لشرح مفعول الدواء'
-                  : "Écouter l'explication du mécanisme"}
+                {isMechanismSpeaking ? ui.stopExplain : ui.listenSectionMechanism}
               </span>
             </button>
           </div>

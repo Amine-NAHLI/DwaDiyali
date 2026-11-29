@@ -60,7 +60,7 @@ export default function NoticeDosage({
             className={`text-xs font-mono font-bold uppercase tracking-wider px-3.5 py-1.5 rounded-full border transition-all ${posologieTheme.badge}`}
             style={{ color: isNight ? '#e0e7ff' : undefined }}
           >
-            {ui.dosageTag} • {timelineHour === 8 ? (activeLang === 'darija' ? 'الصباح 08:00' : 'Matin 08:00') : timelineHour === 12 ? (activeLang === 'darija' ? 'الظهر 12:30' : 'Midi 12:30') : (activeLang === 'darija' ? 'الليل 20:00 (نعاس)' : 'Soir 20:00 (Nuit)')}
+            {ui.dosageTag} • {timelineHour === 8 ? ui.morningLabel : timelineHour === 12 ? ui.noonLabel : ui.nightLabel}
           </span>
           <h2
             className={`text-3xl sm:text-4xl font-black tracking-tight transition-colors ${posologieTheme.title}`}
@@ -89,13 +89,7 @@ export default function NoticeDosage({
             >
               <Volume2 className="size-4 text-blue-500" />
               <span>
-                {isDosageSpeaking
-                  ? ui.stopExplain
-                  : activeLang === 'darija'
-                  ? 'شرح ليا أوقات الشريب بالصوت'
-                  : activeLang === 'ar'
-                  ? 'استمع لشرح مواعيد الجرعات'
-                  : "Écouter l'explication des horaires"}
+                {isDosageSpeaking ? ui.stopExplain : ui.listenSectionDosage}
               </span>
             </button>
           </div>

@@ -275,21 +275,25 @@ export default function ScanPage() {
         }
       }
 
-      if (!finalMed) {
-        // Fallback to first available medication if analysis completely fails
-        finalMed = medications[0];
+      if (finalMed) {
+        setAnalysisStatus(`${currentTexts.analyzingTitle} (${finalMed.nom_commercial} ${finalMed.dosage})`);
+        setIsScanComplete(true);
+        await new Promise(r => setTimeout(r, 650));
+        setIsAnalyzing(false);
+        handleSelectMed(finalMed);
+      } else {
+        // Redirige proprement vers la vue dédiée aux médicaments non reconnus / en cours d'intégration
+        setIsScanComplete(true);
+        await new Promise(r => setTimeout(r, 500));
+        setIsAnalyzing(false);
+        audioManager.stop();
+        router.push('/notice/unknown-medication');
       }
-
-      setAnalysisStatus(`${currentTexts.analyzingTitle} (${finalMed.nom_commercial} ${finalMed.dosage})`);
-      setIsScanComplete(true);
-      await new Promise(r => setTimeout(r, 650));
-
-      setIsAnalyzing(false);
-      handleSelectMed(finalMed);
     } catch {
       setIsScanComplete(true);
       setIsAnalyzing(false);
-      handleSelectMed(medications[0]);
+      audioManager.stop();
+      router.push('/notice/unknown-medication');
     }
   };
 

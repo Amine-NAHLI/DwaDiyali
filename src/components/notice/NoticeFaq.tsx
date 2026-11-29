@@ -71,13 +71,7 @@ export default function NoticeFaq({
             >
               <Volume2 className="size-4 text-blue-600" />
               <span>
-                {isFaqSpeaking
-                  ? ui.stopExplain
-                  : activeLang === 'darija'
-                  ? 'شرح ليا نصائح الحياة اليومية بالصوت'
-                  : activeLang === 'ar'
-                  ? 'استمع لشرح نصائح الحياة اليومية'
-                  : 'Écouter les conseils du quotidien'}
+                {isFaqSpeaking ? ui.stopExplain : ui.listenSectionFaq}
               </span>
             </button>
           </div>
