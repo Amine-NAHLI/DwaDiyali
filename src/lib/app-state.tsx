@@ -13,8 +13,25 @@ interface AppContextType {
 const AppContext = createContext<AppContextType | undefined>(undefined);
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
-  const [language, setLanguageState] = useState<SupportedLanguage | null>(null);
+  const [language, setLanguageState] = useState<SupportedLanguage | null>(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('medtip_language') as SupportedLanguage | null;
+      if (saved && ['fr', 'darija', 'ar', 'en'].includes(saved)) {
+        return saved;
+      }
+    }
+    return 'fr';
+  });
   const [selectedMedication, setSelectedMedication] = useState<Medication | null>(null);
+
+  useEffect(() => {
+    if (typeof window !== 'undefined') {
+      const saved = localStorage.getItem('medtip_language') as SupportedLanguage | null;
+      if (saved && ['fr', 'darija', 'ar', 'en'].includes(saved)) {
+        setLanguageState(saved);
+      }
+    }
+  }, []);
 
   const setLanguage = (lang: SupportedLanguage) => {
     setLanguageState(lang);

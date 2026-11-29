@@ -3,8 +3,8 @@ import "./globals.css";
 import { AppProvider } from "@/lib/app-state";
 
 export const metadata: Metadata = {
-  title: "Med-Tip | Notices Médicales Claires & Mascotte Dr. Pilly",
-  description: "Comprenez facilement vos médicaments en Darija, Arabe, Français ou Anglais.",
+  title: "DwaDiyali (دوا ديالي) | Notices Médicales Claires & Dr. Pilly",
+  description: "DwaDiyali vous aide à comprendre vos médicaments en Darija, Arabe, Français ou Anglais avec Dr. Pilly.",
 };
 
 export default function RootLayout({
