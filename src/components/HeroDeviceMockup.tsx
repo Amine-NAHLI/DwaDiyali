@@ -27,7 +27,7 @@ export default function HeroDeviceMockup() {
           </div>
           <div className="flex items-center gap-1 text-[11px] font-bold text-slate-700">
             <Activity className="size-3 text-sky-600" />
-            <span>Med-Tip</span>
+            <span>DwaDiyali</span>
           </div>
           <div className="size-2 rounded-full bg-emerald-500 animate-pulse" />
         </div>
@@ -109,7 +109,7 @@ export default function HeroDeviceMockup() {
           <div className="px-4 pt-2 pb-1.5 flex items-center justify-between">
             <div className="flex items-center gap-1.5">
               <span className="size-2 rounded-full bg-sky-600" />
-              <span className="text-xs font-black text-slate-900 tracking-tight">Med-Tip</span>
+              <span className="text-xs font-black text-slate-900 tracking-tight">DwaDiyali</span>
             </div>
             <span className="text-[9px] font-bold px-2 py-0.5 rounded-full bg-sky-100 text-sky-700">
               Scanner

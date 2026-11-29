@@ -111,6 +111,8 @@ export interface UIStrings {
   close: string;
   copySummary: string;
   copied: string;
+  downloadNotice: string;
+  viewOriginalNotice: string;
   tabs: {
     composition: string;
     indications: string;
@@ -168,6 +170,8 @@ export const UI_STRINGS: Record<SupportedLanguage, UIStrings> = {
     close: 'سد',
     copySummary: 'نسخ ملخص الورقة',
     copied: 'تم النسخ !',
+    downloadNotice: 'تيليشارجي النشرة',
+    viewOriginalNotice: 'الورقة الرسمية الأصلية (الورقية)',
     tabs: {
       composition: '1. التركيبة والمواد الفعالة',
       indications: '2. دواعي الاستعمال المرخصة',
@@ -223,6 +227,8 @@ export const UI_STRINGS: Record<SupportedLanguage, UIStrings> = {
     close: 'إغلاق',
     copySummary: 'نسخ ملخص النشرة',
     copied: 'تم النسخ!',
+    downloadNotice: 'تحميل النشرة (PDF / ملف)',
+    viewOriginalNotice: 'النشرة الرسمية الأصلية (الورقية)',
     tabs: {
       composition: '1. التركيب والمواد الفعالة',
       indications: '2. دواعي الاستعمال العلاجية',
@@ -278,6 +284,8 @@ export const UI_STRINGS: Record<SupportedLanguage, UIStrings> = {
     close: 'Fermer',
     copySummary: 'Copier le résumé',
     copied: 'Copié !',
+    downloadNotice: 'Télécharger la notice (Document)',
+    viewOriginalNotice: 'Notice Officielle Intégrale (Format Papier)',
     tabs: {
       composition: '1. Formule & Composition Moléculaire',
       indications: '2. Indications Thérapeutiques Validées (AMM)',
@@ -333,6 +341,8 @@ export const UI_STRINGS: Record<SupportedLanguage, UIStrings> = {
     close: 'Close',
     copySummary: 'Copy summary',
     copied: 'Copied!',
+    downloadNotice: 'Download Official Leaflet',
+    viewOriginalNotice: 'Original Package Leaflet (Paper Sheet)',
     tabs: {
       composition: '1. Formula & Molecular Composition',
       indications: '2. Approved Therapeutic Indications (AMM)',

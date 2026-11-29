@@ -87,6 +87,7 @@ export class TranslatorAgent {
           badge: isDarija ? 'حماية مستمرة' : 'Couverture continue',
           title: isDarija ? 'تغطية طيلة النهار' : 'Protection thérapeutique continue',
           desc: isDarija ? 'الانتظام ف الموعد هو سر الشفاء' : 'Respectez la régularité des prises',
+          advice: isDarija ? 'الانتظام ف الوقت' : 'Régularité des prises',
           metric: '24h',
         },
       ],

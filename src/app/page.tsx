@@ -387,27 +387,6 @@ export default function HomePage() {
                     );
                   })}
                 </div>
-
-                {/* Voice prompt below the cards */}
-                <div className="flex items-center gap-2 text-xs text-slate-500 pt-1">
-                  <Mic className="size-3.5 text-slate-400 shrink-0" />
-                  <span>
-                    {currentTexts.voicePrompt}{' '}
-                    <button
-                      onClick={handleVoiceDetection}
-                      className="font-bold text-blue-600 hover:underline cursor-pointer"
-                    >
-                      "{currentTexts.parlerBtn}"
-                    </button>
-                  </span>
-                </div>
-
-                {voiceNotice && (
-                  <div className="p-3 rounded-xl bg-blue-50 border border-blue-100 text-xs text-blue-800 font-medium flex items-center gap-2">
-                    <Sparkles className="size-3.5 text-blue-600 shrink-0" />
-                    <span>{voiceNotice}</span>
-                  </div>
-                )}
               </div>
 
               {/* Column 3 (Right): Action Button + 3 Step Previews + Security */}

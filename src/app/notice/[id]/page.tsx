@@ -76,6 +76,23 @@ function NoticeDetailContent() {
     });
   }, []);
 
+  // Background pre-cache all 6 section speeches so playback is always instantaneous
+  useEffect(() => {
+    if (!orchestration.localizedData) return;
+    const l = orchestration.localizedData;
+    const items = [
+      l.introSpeech,
+      l.sectionExplanations.mechanism,
+      l.sectionExplanations.dosage,
+      l.sectionExplanations.safety,
+      l.sectionExplanations.faq,
+      l.sectionExplanations.notice,
+    ];
+    items.forEach((txt) => {
+      if (txt) audioManager.prefetch(txt, activeLang);
+    });
+  }, [orchestration.localizedData, activeLang]);
+
   // When medication is not found in database, render the friendly fallback
   if (!orchestration.found || !orchestration.localizedData) {
     return <NoticeNotFound medicationId={medId} language={activeLang} />;

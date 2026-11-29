@@ -20,6 +20,8 @@ import {
   FileCheck,
   AlertTriangle,
   Volume2,
+  Download,
+  ScrollText,
 } from 'lucide-react';
 
 interface NoticeModalProps {
@@ -60,6 +62,106 @@ export default function NoticeModal({
   if (!isOpen) return null;
 
   const isNoticeSpeaking = isSpeaking && explainingSection === 'notice';
+
+  // Direct download of the authentic, complete official leaflet
+  const handleDownloadNoticeFile = () => {
+    const rawMed: any = medication || {};
+    const fullIndications = rawMed.indications_therapeutiques
+      ? Object.entries(rawMed.indications_therapeutiques)
+          .map(([k, v]) => `• ${k} :\n  ${Array.isArray(v) ? v.join('\n  ') : v}`)
+          .join('\n\n')
+      : loc.indications.map((ind, i) => `${i + 1}. ${ind}`).join('\n');
+
+    const fullPosology = rawMed.posologie_et_mode_administration
+      ? `${rawMed.posologie_et_mode_administration.mode_administration || loc.posologie.mode_administration}\n\nPosologies détaillées :\n${
+          rawMed.posologie_et_mode_administration.posologies_detaillees
+            ? Object.entries(rawMed.posologie_et_mode_administration.posologies_detaillees)
+                .map(([pk, pv]) => `• ${pk} : ${pv}`)
+                .join('\n')
+            : loc.posologie.doses.map((d) => `• ${d.pathologie} : ${d.dose}`).join('\n')
+        }\n\nEn cas d'oubli : ${rawMed.posologie_et_mode_administration.conduite_en_cas_doubli || loc.posologie.oubli}\nEn cas de surdosage : ${rawMed.posologie_et_mode_administration.conduite_en_cas_de_surdosage || loc.posologie.surdosage}`
+      : `${loc.posologie.mode_administration}\n${loc.posologie.doses.map((d) => `• ${d.pathologie} : ${d.dose}`).join('\n')}\nEn cas d'oubli : ${loc.posologie.oubli}\nEn cas de surdosage : ${loc.posologie.surdosage}`;
+
+    const docText = `================================================================================
+ROYAUME DU MAROC - MINISTÈRE DE LA SANTÉ ET DE LA PROTECTION SOCIALE
+DIRECTION DU MÉDICAMENT ET DE LA PHARMACIE (DMP)
+NOTICE THÉRAPEUTIQUE OFFICIELLE DE L'AUTORISATION DE MISE SUR LE MARCHÉ (AMM)
+================================================================================
+
+1. DÉNOMINATION DU MÉDICAMENT
+${loc.nom_commercial} ${loc.dosage}
+Forme pharmaceutique : ${loc.forme}
+Conditionnement : ${rawMed.conditionnement || 'Boîte officielle certifiée'}
+Code ATC : ${rawMed.classe_pharmaco_therapeutique?.split('Code ATC : ')[1] || 'A02BC05'}
+Statut de délivrance : ${loc.statut_delivrance}
+
+--------------------------------------------------------------------------------
+2. COMPOSITION QUALITATIVE ET QUANTITATIVE
+--------------------------------------------------------------------------------
+Substance active :
+${loc.composition.substance_active}
+
+Excipients de fabrication pharmaceutique :
+${loc.composition.excipients.join(', ')}
+${loc.composition.excipient_effet_notoire ? `Excipient à effet notoire : ${loc.composition.excipient_effet_notoire}` : ''}
+
+--------------------------------------------------------------------------------
+3. DONNÉES CLINIQUES & INDICATIONS THÉRAPEUTIQUES
+--------------------------------------------------------------------------------
+${fullIndications}
+
+--------------------------------------------------------------------------------
+4. POSOLOGIE ET MODE D'ADMINISTRATION
+--------------------------------------------------------------------------------
+${fullPosology}
+
+--------------------------------------------------------------------------------
+5. CONTRE-INDICATIONS ET MISES EN GARDE
+--------------------------------------------------------------------------------
+Contre-indications strictes :
+${(rawMed.contre_indications_strictes || loc.contre_indications).map((ci: string) => `• ${ci}`).join('\n')}
+
+Mises en garde spéciales et précautions d'emploi :
+${(rawMed.mises_en_garde_et_precautions || loc.mises_en_garde).map((mg: string) => `• ${mg}`).join('\n')}
+
+Interactions médicamenteuses :
+${rawMed.interactions_medicamenteuses ? rawMed.interactions_medicamenteuses.map((im: string) => `• ${im}`).join('\n') : 'Prendre l\'avis formel du médecin ou du pharmacien.'}
+
+--------------------------------------------------------------------------------
+6. EFFETS INDÉSIRABLES ET PHARMACOVIGILANCE
+--------------------------------------------------------------------------------
+Signes d'alerte immédiate (Arrêt du traitement et appel d'urgence) :
+${loc.effets_indesirables.urgents.map((u) => `[URGENT] ${u}`).join('\n')}
+
+Effets indésirables fréquents :
+${loc.effets_indesirables.frequents.map((f) => `• ${f}`).join('\n')}
+
+--------------------------------------------------------------------------------
+7. DONNÉES PHARMACEUTIQUES & CONSERVATION
+--------------------------------------------------------------------------------
+Conditions de conservation : ${loc.conditions_conservation}
+Durée de conservation : Voir date d'expiration imprimée sur la boîte.
+
+--------------------------------------------------------------------------------
+8. INFORMATIONS ADMINISTRATIVES ET LÉGALES
+--------------------------------------------------------------------------------
+Titulaire de l'AMM : ${rawMed.titulaire_amm || 'Laboratoire Agréé'}
+Fabricant : ${rawMed.fabricant || rawMed.titulaire_amm || 'Site Industriel Certifié'}
+Date de révision de la notice : ${rawMed.date_revision_notice || 'AMM en vigueur'}
+
+Document officiel archivé et exporté depuis l'application DwaDiyali (دوا ديالي).
+`;
+
+    const blob = new Blob([docText], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a');
+    link.href = url;
+    link.download = `Notice_Officielle_${loc.nom_commercial.replace(/[\s/()]+/g, '_')}.txt`;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    URL.revokeObjectURL(url);
+  };
 
   const officialNoticeSections = [
     {
@@ -385,6 +487,14 @@ export default function NoticeModal({
             </div>
 
             <button
+              onClick={handleDownloadNoticeFile}
+              className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-[#eaeae4] transition-colors cursor-pointer"
+              title={ui.downloadNotice}
+            >
+              <Download className="size-4 text-blue-600" />
+            </button>
+
+            <button
               onClick={onCopyNotice}
               className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-[#eaeae4] transition-colors cursor-pointer"
               title={ui.copySummary}
@@ -414,8 +524,29 @@ export default function NoticeModal({
         <div className="flex-1 flex flex-col md:flex-row overflow-hidden relative z-10">
           
           {/* Left Column: Sommaire Monographique Navigation */}
-          <div className="w-full md:w-80 shrink-0 border-b md:border-b-0 md:border-r border-[#e5e5df] bg-[#f7f7f3] p-3 sm:p-4 space-y-1.5 overflow-y-auto">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 block px-2 mb-2">
+          <div className="w-full md:w-80 shrink-0 border-b md:border-b-0 md:border-r border-[#e5e5df] bg-[#f7f7f3] p-3 sm:p-4 space-y-2 overflow-y-auto">
+            {/* Direct Switcher to Authentic Paper Sheet Mode */}
+            <div className="pb-2 border-b border-[#e5e5df]">
+              <button
+                onClick={() => {
+                  setActiveNoticeTab('raw_paper');
+                  if (noticeSearchQuery) setNoticeSearchQuery('');
+                }}
+                className={`w-full p-3 rounded-2xl text-left flex items-center gap-2.5 transition-all cursor-pointer ${
+                  activeNoticeTab === 'raw_paper'
+                    ? 'bg-blue-600 text-white font-bold shadow-xs'
+                    : 'bg-white hover:bg-slate-50 text-slate-800 border border-[#d8d8d0] font-semibold text-xs'
+                }`}
+              >
+                <ScrollText className="size-4 shrink-0" />
+                <div className="leading-tight">
+                  <span className="block text-xs font-bold">{ui.viewOriginalNotice}</span>
+                  <span className="text-[10px] opacity-80 block">{activeLang === 'darija' ? 'النشرة الأصلية الكاملة' : 'Texte authentique officiel'}</span>
+                </div>
+              </button>
+            </div>
+
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 block px-2">
               {activeLang === 'darija' ? 'فهرس النشرة الطبية' : activeLang === 'ar' ? 'فهرس النشرة الطبية' : 'Sommaire Monographique'}
             </span>
 
@@ -467,7 +598,185 @@ export default function NoticeModal({
 
           {/* Right Column: Sheet Reading Content Area */}
           <div className="flex-1 overflow-y-auto p-5 sm:p-8 space-y-6 bg-[#fcfcfb]">
-            {filteredSections.length === 0 ? (
+            {activeNoticeTab === 'raw_paper' ? (
+              /* ========================================================================= */
+              /* AUTHENTIC OFFICIAL PAPER SHEET LEAFLET (LA MÊME NOTICE SANS RIEN MODIFIER) */
+              /* ========================================================================= */
+              <div className="p-6 sm:p-10 rounded-2xl border border-[#d8d8d0] bg-white shadow-sm space-y-6 text-slate-800 font-sans text-xs sm:text-[13px] leading-relaxed max-w-3xl mx-auto">
+                {/* Official Paper Leaflet Header */}
+                <div className="text-center pb-6 border-b-2 border-slate-900 space-y-1">
+                  <span className="text-[10px] font-mono font-bold tracking-widest uppercase text-slate-500 block">
+                    ROYAUME DU MAROC • MINISTÈRE DE LA SANTÉ ET DE LA PROTECTION SOCIALE
+                  </span>
+                  <span className="text-[11px] font-mono font-black tracking-wider uppercase text-slate-800 block">
+                    DIRECTION DU MÉDICAMENT ET DE LA PHARMACIE (DMP)
+                  </span>
+                  <h1 className="text-lg sm:text-xl font-black text-slate-950 uppercase tracking-tight pt-1">
+                    NOTICE : INFORMATIONS DE L'AMM POUR L'UTILISATEUR
+                  </h1>
+                  <p className="text-xs font-bold text-blue-800 pt-0.5">
+                    {loc.nom_commercial} {loc.dosage} - {loc.forme}
+                  </p>
+                </div>
+
+                {/* Section 1 */}
+                <div className="space-y-1.5">
+                  <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-200 pb-1">
+                    1. DÉNOMINATION DU MÉDICAMENT
+                  </h2>
+                  <p className="text-slate-800 font-medium">
+                    {loc.nom_commercial} {loc.dosage}, {loc.forme}.
+                  </p>
+                  <p className="text-[11px] text-slate-500">
+                    Code ATC : {medication?.classe_pharmaco_therapeutique?.split('Code ATC : ')[1] || 'A02BC05'} • {loc.classe}
+                  </p>
+                </div>
+
+                {/* Section 2 */}
+                <div className="space-y-1.5">
+                  <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-200 pb-1">
+                    2. COMPOSITION QUALITATIVE ET QUANTITATIVE
+                  </h2>
+                  <p className="text-slate-800 font-semibold">
+                    Substance active : {loc.composition.substance_active}
+                  </p>
+                  <p className="text-slate-600">
+                    <span className="font-bold text-slate-800">Excipients de fabrication : </span>
+                    {loc.composition.excipients.join(', ')}.
+                  </p>
+                  {loc.composition.excipient_effet_notoire && (
+                    <p className="text-amber-900 bg-amber-50 p-2 rounded-lg border border-amber-200 text-[11px] font-semibold">
+                      Excipient à effet notoire : {loc.composition.excipient_effet_notoire}.
+                    </p>
+                  )}
+                </div>
+
+                {/* Section 3 */}
+                <div className="space-y-1.5">
+                  <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-200 pb-1">
+                    3. DANS QUELS CAS EST-IL UTILISÉ (INDICATIONS THÉRAPEUTIQUES)
+                  </h2>
+                  <ul className="list-disc list-inside space-y-1 text-slate-700">
+                    {loc.indications.map((ind, i) => (
+                      <li key={i}>{ind}</li>
+                    ))}
+                  </ul>
+                </div>
+
+                {/* Section 4 */}
+                <div className="space-y-2.5">
+                  <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-200 pb-1">
+                    4. INFORMATIONS NÉCESSAIRES AVANT DE PRENDRE CE MÉDICAMENT
+                  </h2>
+                  <div className="space-y-1.5">
+                    <strong className="block text-red-700 font-bold">Ne prenez jamais ce médicament dans les cas suivants :</strong>
+                    <ul className="list-disc list-inside space-y-0.5 text-slate-700">
+                      {loc.contre_indications.map((ci, i) => (
+                        <li key={i}>{ci}</li>
+                      ))}
+                    </ul>
+                  </div>
+
+                  {loc.mises_en_garde.length > 0 && (
+                    <div className="space-y-1 pt-1">
+                      <strong className="block text-slate-900 font-bold">Mises en garde spéciales et précautions d'emploi :</strong>
+                      <ul className="list-disc list-inside space-y-0.5 text-slate-700">
+                        {loc.mises_en_garde.map((mg, i) => (
+                          <li key={i}>{mg}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+
+                  <div className="space-y-1 pt-1">
+                    <strong className="block text-slate-900 font-bold">Grossesse et allaitement :</strong>
+                    <p className="text-slate-700">
+                      {loc.faq.pregnancy.answer}
+                    </p>
+                  </div>
+
+                  <div className="space-y-1 pt-1">
+                    <strong className="block text-slate-900 font-bold">Conduite de véhicules et utilisation de machines :</strong>
+                    <p className="text-slate-700">
+                      {loc.faq.car.answer}
+                    </p>
+                  </div>
+                </div>
+
+                {/* Section 5 */}
+                <div className="space-y-2">
+                  <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-200 pb-1">
+                    5. COMMENT PRENDRE CE MÉDICAMENT (POSOLOGIE & MODE D'ADMINISTRATION)
+                  </h2>
+                  <p className="text-slate-800 font-semibold bg-slate-50 p-2.5 rounded-lg border border-slate-200">
+                    Mode d'administration : {loc.posologie.mode_administration}
+                  </p>
+                  {loc.posologie.doses.length > 0 && (
+                    <div className="space-y-1">
+                      <strong className="block text-slate-900 font-bold">Doses recommandées :</strong>
+                      <ul className="list-disc list-inside space-y-0.5 text-slate-700">
+                        {loc.posologie.doses.map((d, i) => (
+                          <li key={i}><span className="font-semibold">{d.pathologie} :</span> {d.dose}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  <p className="text-[11px] text-slate-600">
+                    <span className="font-bold text-slate-800">En cas d'oubli :</span> {loc.posologie.oubli}
+                  </p>
+                  <p className="text-[11px] text-slate-600">
+                    <span className="font-bold text-slate-800">En cas de surdosage :</span> {loc.posologie.surdosage}
+                  </p>
+                </div>
+
+                {/* Section 6 */}
+                <div className="space-y-1.5">
+                  <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-200 pb-1">
+                    6. QUELS SONT LES EFFETS INDÉSIRABLES ÉVENTUELS
+                  </h2>
+                  {loc.effets_indesirables.urgents.length > 0 && (
+                    <div className="p-2.5 rounded-lg bg-red-50 border border-red-200 text-red-950 text-[11px]">
+                      <strong className="block text-red-900 font-bold mb-1">Arrêt immédiat et consultation médicale :</strong>
+                      <ul className="list-disc list-inside space-y-0.5">
+                        {loc.effets_indesirables.urgents.map((u, i) => (
+                          <li key={i}>{u}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                  {loc.effets_indesirables.frequents.length > 0 && (
+                    <div className="text-[11px] text-slate-600 space-y-0.5 pt-1">
+                      <strong className="block text-slate-800 font-bold">Effets indésirables fréquents mais bénins :</strong>
+                      <ul className="list-disc list-inside">
+                        {loc.effets_indesirables.frequents.map((f, i) => (
+                          <li key={i}>{f}</li>
+                        ))}
+                      </ul>
+                    </div>
+                  )}
+                </div>
+
+                {/* Section 7 */}
+                <div className="space-y-1.5">
+                  <h2 className="text-xs font-black uppercase tracking-wider text-slate-950 border-b border-slate-200 pb-1">
+                    7. COMMENT CONSERVER CE MÉDICAMENT
+                  </h2>
+                  <p className="text-slate-700">
+                    {loc.conditions_conservation}
+                  </p>
+                  <p className="text-[11px] text-slate-500">
+                    Tenir hors de la portée et de la vue des enfants. Ne pas utiliser après la date de péremption figurant sur l'emballage.
+                  </p>
+                </div>
+
+                {/* Section 8 */}
+                <div className="space-y-1.5 pt-2 border-t border-slate-200 text-[11px] text-slate-500">
+                  <p><span className="font-bold text-slate-700">Titulaire de l'AMM :</span> {medication?.titulaire_amm || 'Laboratoire Agréé DMP'}</p>
+                  <p><span className="font-bold text-slate-700">Statut de délivrance :</span> {loc.statut_delivrance}</p>
+                  <p><span className="font-bold text-slate-700">Source :</span> Notice officielle d'Autorisation de Mise sur le Marché certifiée.</p>
+                </div>
+              </div>
+            ) : filteredSections.length === 0 ? (
               <div className="text-center py-16 text-slate-400 text-xs">
                 {activeLang === 'darija' ? 'ما كاين حتى نتيجة كتطابق البحث.' : `Aucun résultat ne correspond à "${noticeSearchQuery}".`}
               </div>

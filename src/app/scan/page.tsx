@@ -4,6 +4,7 @@ import React, { useState, useRef, useCallback, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
 import Webcam from 'react-webcam';
 import FreeRoamingMascot from '@/components/FreeRoamingMascot';
+import SearchLensLoader from '@/components/SearchLensLoader';
 import {
   Camera,
   Upload,

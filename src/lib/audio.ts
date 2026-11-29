@@ -115,96 +115,58 @@ class AudioManager {
     this.unlock();
 
     const cacheKey = `${lang}:${trimmed}`;
+    const cachedUrl = this.blobUrlCache.get(cacheKey);
 
-    // 1. Try our Hybrid Next.js API route (/api/tts)
-    try {
-      let audioUrl = this.blobUrlCache.get(cacheKey);
-
-      if (!audioUrl) {
-        const response = await fetch('/api/tts', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            text: trimmed,
-            language: lang,
-          }),
-        });
-
-        // If a newer request was made while fetching, discard this one
-        if (this.currentRequestId !== requestId) {
-          return;
-        }
-
-        if (response.ok) {
-          const blob = await response.blob();
-          if (blob.size > 800) {
-            audioUrl = URL.createObjectURL(blob);
-            this.blobUrlCache.set(cacheKey, audioUrl);
-          }
-        }
-      }
-
-      if (this.currentRequestId !== requestId) {
-        return;
-      }
-
+    // 1. Instant Playback if already cached (0ms latency)
+    if (cachedUrl) {
       this.isFetching = false;
+      return new Promise<void>((resolve) => {
+        const audio = new Audio(cachedUrl);
+        this.currentAudio = audio;
+        audio.playbackRate = rate;
 
-      if (audioUrl) {
-        return new Promise<void>((resolve) => {
-          const audio = new Audio(audioUrl);
-          this.currentAudio = audio;
-          audio.playbackRate = rate;
+        audio.onplay = () => {
+          if (this.currentRequestId === requestId) {
+            this.notify(true);
+          }
+        };
 
-          audio.onplay = () => {
-            if (this.currentRequestId === requestId) {
-              this.notify(true);
-            }
-          };
+        audio.onended = () => {
+          if (this.currentRequestId === requestId) {
+            this.notify(false);
+            this.currentAudio = null;
+            this.currentText = '';
+          }
+          resolve();
+        };
 
-          audio.onended = () => {
-            if (this.currentRequestId === requestId) {
-              this.notify(false);
-              this.currentAudio = null;
-              this.currentText = '';
-            }
+        audio.onerror = () => {
+          if (this.currentRequestId === requestId) {
+            this.notify(false);
+            this.currentAudio = null;
+            this.fallbackBrowserSpeak(trimmed, lang, rate).then(resolve);
+          } else {
             resolve();
-          };
+          }
+        };
 
-          audio.onerror = () => {
+        const playPromise = audio.play();
+        if (playPromise !== undefined) {
+          playPromise.catch((err) => {
+            console.warn('Audio play prevented by browser, falling back to speech synthesis:', err);
             if (this.currentRequestId === requestId) {
-              this.notify(false);
-              this.currentAudio = null;
               this.fallbackBrowserSpeak(trimmed, lang, rate).then(resolve);
             } else {
               resolve();
             }
-          };
-
-          const playPromise = audio.play();
-          if (playPromise !== undefined) {
-            playPromise.catch((err) => {
-              console.warn('Audio play prevented by browser, falling back to speech synthesis:', err);
-              if (this.currentRequestId === requestId) {
-                this.fallbackBrowserSpeak(trimmed, lang, rate).then(resolve);
-              } else {
-                resolve();
-              }
-            });
-          }
-        });
-      }
-    } catch (err) {
-      console.warn('API TTS failed, falling back to Web Speech API:', err);
+          });
+        }
+      });
     }
 
-    if (this.currentRequestId !== requestId) {
-      return;
-    }
-
+    // 2. Not cached yet: Trigger Instant Speech Synthesis IMMEDIATELY (0ms, zero wait!)
     this.isFetching = false;
-
-    // 2. Fallback to Browser Speech Synthesis
+    this.prefetch(trimmed, lang); // Background cache for next time
     return this.fallbackBrowserSpeak(trimmed, lang, rate);
   }
 
