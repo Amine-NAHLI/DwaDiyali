@@ -3,8 +3,11 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { Camera, Volume2, Sparkles, Activity, ShieldCheck, ChevronRight, BarChart2 } from 'lucide-react';
+import medicamentsData from '@/data/medicaments.json';
 
 export default function HeroDeviceMockup() {
+  const sampleMed = (medicamentsData as any)?.medicaments?.[0];
+  const sampleLabel = sampleMed ? `${sampleMed.nom_commercial} ${sampleMed.dosage}` : 'Médicament Scanné';
   return (
     <div className="relative w-full max-w-[540px] h-[480px] sm:h-[520px] mx-auto flex items-center justify-center select-none pointer-events-none">
       {/* Background Soft Ambient Light */}
@@ -130,7 +133,7 @@ export default function HeroDeviceMockup() {
               <div className="h-28 rounded-xl bg-gradient-to-tr from-slate-100 via-sky-50 to-slate-200 flex flex-col items-center justify-center p-2 relative">
                 <div className="w-28 h-16 rounded-lg bg-white border border-slate-200 shadow-xs p-2 flex flex-col justify-between">
                   <div className="h-1.5 w-12 bg-sky-500 rounded-full" />
-                  <div className="text-[8px] font-bold text-slate-700">RACIPER 20mg</div>
+                  <div className="text-[8px] font-bold text-slate-700">{sampleLabel}</div>
                   <div className="h-1 w-8 bg-slate-300 rounded-full" />
                 </div>
                 {/* Laser scan line animation */}

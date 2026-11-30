@@ -66,6 +66,7 @@ export default function CameraScanner({
           const model = genAI.getGenerativeModel({ model: 'gemini-1.5-flash' });
 
           const base64Data = base64Image.split(',')[1];
+          const availableCatalogNames = medications.map(m => m.nom_commercial).join(', ');
           const result = await model.generateContent([
             {
               inlineData: {
@@ -73,7 +74,7 @@ export default function CameraScanner({
                 mimeType: 'image/jpeg',
               },
             },
-            'Identifie le nom commercial du médicament et son dosage présent sur cette image parmi cette liste : RACIPER, EFFIPRED, DIFAL, IXOR, MAGFIL Plus. Réponds STRICTEMENT UNIQUEMENT par le nom exact du médicament sans phrase d accompagnement.',
+            `Identifie le nom commercial du médicament et son dosage présent sur cette image parmi le catalogue officiel : ${availableCatalogNames}. Réponds STRICTEMENT par le nom exact du médicament sans phrase d'accompagnement.`,
           ]);
 
           const detectedText = result.response.text().trim().toLowerCase();
@@ -229,7 +230,7 @@ export default function CameraScanner({
           <Search className="w-4 h-4 text-slate-400 absolute left-4 top-1/2 -translate-y-1/2" />
           <input
             type="text"
-            placeholder="Rechercher par nom de médicament ou molécule (ex: RACIPER, Prednisolone, Diclofénac...)"
+            placeholder={`Rechercher par nom de médicament ou molécule (ex: ${medications.slice(0, 3).map(m => m.nom_commercial).join(', ')}...)`}
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
             className="w-full pl-11 pr-4 py-3 rounded-2xl bg-slate-900/80 border border-slate-700/80 text-white placeholder-slate-400 text-xs sm:text-sm focus:outline-none focus:border-cyan-400 transition-colors"

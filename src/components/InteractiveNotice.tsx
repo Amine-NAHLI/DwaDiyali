@@ -365,9 +365,9 @@ export default function InteractiveNotice({
                         <Sun className="w-5 h-5 text-amber-400" />
                       </div>
                       <p className="text-xs text-slate-300">
-                        {medication.id === 'effipred-20mg' || medication.id === 'ixor-20mg'
-                          ? 'Prise principale recommandée le matin au cours du petit-déjeuner.'
-                          : 'Prise possible selon la prescription.'}
+                        {medication.posologie_et_mode_administration?.mode_administration ||
+                          medication.explications_mascotte?.fr?.conseil_cle ||
+                          'Prise recommandée selon la prescription médicale.'}
                       </p>
                     </div>
 
@@ -377,9 +377,8 @@ export default function InteractiveNotice({
                         <Sun className="w-5 h-5 text-amber-300" />
                       </div>
                       <p className="text-xs text-slate-300">
-                        {medication.id === 'difal-50mg'
-                          ? 'À prendre obligatoirement au milieu du repas avec un verre d eau.'
-                          : 'Selon posologie journalière.'}
+                        {medication.posologie_et_mode_administration?.conseils_utilisation ||
+                          'À prendre selon la posologie journalière au cours ou hors des repas.'}
                       </p>
                     </div>
 
@@ -389,9 +388,8 @@ export default function InteractiveNotice({
                         <Moon className="w-5 h-5 text-indigo-400" />
                       </div>
                       <p className="text-xs text-slate-300">
-                        {medication.id === 'raciper-20mg'
-                          ? 'Peut être pris à tout moment, pendant ou hors des repas.'
-                          : 'Respecter les intervalles entre les prises.'}
+                        {medication.conditions_conservation ||
+                          'Respecter les intervalles réguliers prescrits entre chaque prise.'}
                       </p>
                     </div>
                   </div>

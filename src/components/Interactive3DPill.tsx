@@ -33,9 +33,9 @@ export default function Interactive3DPill({
   colorA = 0x0284c7, // Sky blue
   colorB = 0xffffff, // White
   shape = 'capsule',
-  label = 'RACIPER',
-  dosage = '20 mg',
-  medicationId = 'raciper-20mg',
+  label = 'MEDICAMENT',
+  dosage = '',
+  medicationId = '',
   frameless = false,
   className = '',
   turnHint,

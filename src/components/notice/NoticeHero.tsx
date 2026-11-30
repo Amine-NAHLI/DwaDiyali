@@ -267,7 +267,9 @@ export default function NoticeHero({
 
             {/* Mandatory Legal Mention */}
             <div className="text-[11px] text-slate-500 font-medium leading-tight">
-              {loc.id.includes('magfil')
+              {(loc.classe || '').toLowerCase().includes('complément') ||
+              (loc.classe || '').toLowerCase().includes('مكمل') ||
+              (loc.classe || '').toLowerCase().includes('supplement')
                 ? activeLang === 'en'
                   ? "Mandatory Legal Notice: DIETARY SUPPLEMENT IS NOT A MEDICINE"
                   : activeLang === 'ar'
