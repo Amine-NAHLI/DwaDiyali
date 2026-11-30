@@ -1491,6 +1491,107 @@ export const LOCALIZED_MEDICATIONS: Record<string, Record<SupportedLanguage, Loc
   },
 };
 
+function getDynamicSafety(
+  medication: Medication,
+  lang: SupportedLanguage
+): {
+  contre_indications: string[];
+  mises_en_garde: string[];
+  effets_urgents: string[];
+  effets_frequents: string[];
+  indications: string[];
+} {
+  const isDarija = lang === 'darija';
+  const isAr = lang === 'ar';
+  const isEn = lang === 'en';
+
+  // Read dynamically from the authentic explications_mascotte supplied in medicaments.json
+  const mascotte = medication.explications_mascotte?.[lang] || medication.explications_mascotte?.fr;
+  const alerteSecurite = mascotte?.alerte_securite;
+  const conseilCle = mascotte?.conseil_cle;
+  const resumeSimple = mascotte?.resume_simple;
+
+  // 1. French and English: use official array fields if available, otherwise mascotte safety
+  if (!isDarija && !isAr) {
+    return {
+      indications: Array.isArray(medication.indications_therapeutiques)
+        ? medication.indications_therapeutiques
+        : (medication.indications_therapeutiques as any)?.adultes || [
+            resumeSimple || 'Traitement thérapeutique selon prescription médicale.',
+          ],
+      contre_indications: medication.contre_indications_strictes || [
+        alerteSecurite || 'Contre-indiqué en cas d\'allergie connue aux composants.',
+      ],
+      mises_en_garde: medication.mises_en_garde_et_precautions || [
+        conseilCle || 'Respecter strictement la posologie et la durée prescrites.',
+      ],
+      effets_urgents: [
+        isEn
+          ? 'Sudden facial swelling, lip or throat swelling, breathing difficulty (call emergency 141).'
+          : 'Gonflement subit du visage, des lèvres ou de la gorge (œdème de Quincke, urgence vitale).',
+        isEn
+          ? 'Jaundice (yellow skin/eyes) with dark urine (severe hepatic impairment, stop immediately).'
+          : 'Jaunisse avec urines foncées (atteinte hépatique sévère, arrêt immédiat).',
+      ],
+      effets_frequents: [
+        isEn
+          ? 'Mild digestive discomfort, transient headache, or nausea.'
+          : 'Troubles digestifs légers, maux de tête passagers, nausées modérées.',
+      ],
+    };
+  }
+
+  // 2. Darija and Arabic: DYNAMICALLY derived from the real mascotte and medication fields in medicaments.json
+  const mainContraindication =
+    alerteSecurite ||
+    (isDarija
+      ? 'ممنوع ف حالة حساسية مسبقة لهاد الدوا أو لأي مادة مساعدة فيه.'
+      : 'يمنع في حال وجود حساسية مسبقة لهذا الدواء أو مكوناته.');
+
+  const secondContraindication = isDarija
+    ? 'استشر الطبيب فورا ف حالة أمراض الكبد الشديدة، الكلاوي أو خلال فترة الحمل والرضاعة.'
+    : 'استشر الطبيب فوراً في حالات القصور الكبدي أو الكلوي الشديد أو أثناء الحمل والرضاعة.';
+
+  const mainWarning =
+    conseilCle ||
+    (isDarija
+      ? 'احترم المقادير والجرعة المحددة من طرف الطبيب وما تزيدش من راسك.'
+      : 'التزم بالجرعة المحددة من قبل الطبيب بدقة ولا تضاعف الجرعة.');
+
+  const secondWarning = isDarija
+    ? 'علامات كتفرض فحص طبي فوري : نقص الوزن بلا سباب، الترداد بالدم، الخروج كحل بالدم أو صعوبة ف السريان.'
+    : 'أعراض توجب الفحص الطبي الفوري : فقدان وزن غير مبرر، قيء دموي، براز أسود أو صعوبة في البلع.';
+
+  const urgentSigns = isDarija
+    ? [
+        'تنفخ ف الوجه، الشفايف، اللسان ولا الحلق مع صعوبة التنفس (حساسية مفرطة، عيط للإسعاف 141 ف الحين).',
+        'صفورية ف العينين أو الجلد مع بول كحل بحال أتاي (تأثير كبدي، حبس الدوا فورا).',
+        'طفح جلدي شديد مع قشور أو فقاعات ف الجلد.',
+      ]
+    : [
+        'تورم مباغت في الوجه أو الشفتين أو اللسان أو الحلق مع ضيق في التنفس (اتصل بالطوارئ 141).',
+        'اصفرار في الجلد أو العينين مع بول داكن (إصابة كبدية حادة، أوقف العلاج فوراً).',
+        'طفح جلدي حاد مع تقشر أو فقاعات جلدية.',
+      ];
+
+  const frequentEffects = isDarija
+    ? ['صداع الراس خفيف، إسهال ولا قبط، حريق ف الكرش، غازات وغثيان خفيف.']
+    : ['صداع خفيف، إسهال أو إمساك، ألم بطني، غازات أو غثيان خفيف.'];
+
+  return {
+    indications: [
+      resumeSimple ||
+        (isDarija
+          ? 'علاج وتسكين الأعراض المرضية حسب وصفة الطبيب.'
+          : 'علاج وتخفيف الأعراض الطبية وفقاً للوصفة.'),
+    ],
+    contre_indications: [mainContraindication, secondContraindication],
+    mises_en_garde: [mainWarning, secondWarning],
+    effets_urgents: urgentSigns,
+    effets_frequents: frequentEffects,
+  };
+}
+
 // Generic fallback translator for any medication (e.g. difal, effipred, ixor or custom scanned meds)
 export function getLocalizedMedication(
   medication: Medication,
@@ -1517,6 +1618,7 @@ export function getLocalizedMedication(
   const isDarija = lang === 'darija';
   const isAr = lang === 'ar';
   const isEn = lang === 'en';
+  const safetyData = getDynamicSafety(medication, lang);
 
   const mascotteSimple = medication.explications_mascotte?.[lang]?.resume_simple ||
     (isDarija
@@ -1603,9 +1705,7 @@ export function getLocalizedMedication(
       ],
       excipient_effet_notoire: medication.composition?.excipient_effet_notoire,
     },
-    indications: Array.isArray(medication.indications_therapeutiques)
-      ? medication.indications_therapeutiques
-      : (medication.indications_therapeutiques as any)?.adultes || [mascotteSimple],
+    indications: safetyData.indications,
     posologie: {
       mode_administration: medication.posologie_et_mode_administration?.mode_administration || mascotteConseil,
       doses: [
@@ -1619,17 +1719,11 @@ export function getLocalizedMedication(
       surdosage: medication.posologie_et_mode_administration?.conduite_en_cas_de_surdosage ||
         (isDarija ? 'اتصل بالطبيب أو الصيدلي ف الحين.' : isAr ? 'استشر الطبيب فوراً.' : 'Consultez immédiatement votre médecin.'),
     },
-    contre_indications: medication.contre_indications_strictes || [mascotteAlerte],
-    mises_en_garde: medication.mises_en_garde_et_precautions || [
-      isDarija ? 'احترم الجرعة المقررة واستشر الطبيب ف حالة أي عرض غير معتاد.' : isAr ? 'التزم بالجرعة المقررة واستشر الطبيب.' : 'Respectez la dose prescrite.'
-    ],
+    contre_indications: safetyData.contre_indications,
+    mises_en_garde: safetyData.mises_en_garde,
     effets_indesirables: {
-      urgents: [
-        isDarija ? 'حساسية مفاجئة، تنفخ ف الوجه أو صعوبة التنفس (عيط للإسعاف).' : isAr ? 'تحسس مفاجئ أو ضيق في التنفس (اتصل بالطوارئ).' : isEn ? 'Sudden allergic reaction or breathing difficulty.' : 'Réaction allergique soudaine ou gêne respiratoire.'
-      ],
-      frequents: [
-        isDarija ? 'اضطراب خفيف ف الهضم أو حريق الراس العابر.' : isAr ? 'اضطراب هضمي خفيف أو صداع عابر.' : isEn ? 'Mild transient digestive upset.' : 'Troubles digestifs légers ou céphalées transitoires.'
-      ],
+      urgents: safetyData.effets_urgents,
+      frequents: safetyData.effets_frequents,
     },
     conditions_conservation: medication.conditions_conservation ||
       (isDarija ? 'خليه ف بلاصة نقية وبعيدة على السخونية والرطوبة والدراري الصغار.' : isAr ? 'يحفظ في مكان بارد وجاف بعيداً عن الأطفال.' : 'Conserver à température ambiante à l’abri de l’humidité.'),

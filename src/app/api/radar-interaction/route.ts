@@ -7,6 +7,10 @@ interface InteractionResult {
   severity: 'safe' | 'caution' | 'danger' | 'missing';
   drugId?: string;
   matchedMedId?: string;
+  badgeTagFr?: string;
+  badgeTagAr?: string;
+  badgeTagDarija?: string;
+  badgeTagEn?: string;
   nameFr: string;
   nameAr: string;
   nameDarija: string;
@@ -114,8 +118,9 @@ Tu dois te baser STRICTEMENT ET EXCLUSIVEMENT sur les textes officiels des deux 
    - "caution" : si les notices indiquent que l'association nécessite une vigilance particulière, un espacement horaire (ex: 2 heures pour ne pas perturber l'absorption dans l'estomac), ou une surveillance des effets secondaires (ex: sodium, muqueuses).
    - "safe" : si les notices confirment la compatibilité totale et l'absence d'interaction néfaste.
 
-2. COMMENT RÉDIGER LE CONTENU (headline, details, audioSpeech) :
+2. COMMENT RÉDIGER LE CONTENU (badgeTag, headline, details, audioSpeech) :
    - Basé à 100% sur les notices : cite les molécules officielles, le mécanisme exact mentionné dans les notices (ex: protection de la muqueuse gastrique, absorption, horaires pendant les repas).
+   - badgeTag : court label de 2 à 4 mots décrivant le statut exact selon les notices (ex: "DANGER VITAL • ÉVITER", "VIGILANCE • PRÉCAUTION D'EMPLOI", "VIGILANCE • DÉCALAGE 2H", "ASSOCIATION SÉCURISÉE").
    - Donne la conduite thérapeutique concrète dictée par les notices (ex: prendre au cours du repas, espacer les prises, surveiller les signes d'irritation).
    - Exprime-toi clairement en 4 langues : Français, Arabe standard, Darija marocaine authentique (en alphabet arabe chaleureux et naturel, sans chiffres arabizi), et Anglais.
 
@@ -126,6 +131,10 @@ Tu dois te baser STRICTEMENT ET EXCLUSIVEMENT sur les textes officiels des deux 
   "detectedName": "<nom_commercial officiel dans la base>",
   "hasOfficialNotice": true,
   "severity": "safe" | "caution" | "danger",
+  "badgeTagFr": "...",
+  "badgeTagAr": "...",
+  "badgeTagDarija": "...",
+  "badgeTagEn": "...",
   "headlineFr": "...",
   "headlineAr": "...",
   "headlineDarija": "...",
@@ -204,6 +213,10 @@ Tu dois te baser STRICTEMENT ET EXCLUSIVEMENT sur les textes officiels des deux 
       severity: parsedResult.severity || 'missing',
       drugId: matchedId,
       matchedMedId: matchedId,
+      badgeTagFr: parsedResult.badgeTagFr,
+      badgeTagAr: parsedResult.badgeTagAr,
+      badgeTagDarija: parsedResult.badgeTagDarija,
+      badgeTagEn: parsedResult.badgeTagEn,
       nameFr: finalName,
       nameAr: finalName,
       nameDarija: finalName,

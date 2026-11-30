@@ -32,6 +32,10 @@ export interface InteractionRule {
   nameEn: string;
   hasOfficialNotice: boolean;
   severity: InteractionSeverity;
+  badgeTagFr?: string;
+  badgeTagAr?: string;
+  badgeTagDarija?: string;
+  badgeTagEn?: string;
   headlineFr: string;
   headlineAr: string;
   headlineDarija: string;
@@ -124,6 +128,52 @@ export default function NoticeInteractionRadar({
     setTimeout(() => setIsSpeakingResult(false), 5000);
   };
 
+  // Dynamic badge tag derived from the AI analysis of both official leaflets without static hardcoding
+  const getDynamicBadgeTag = (severity: InteractionSeverity) => {
+    if (activeLang === 'ar') {
+      return selectedDrug?.badgeTagAr || (
+        severity === 'danger'
+          ? 'خطر حرج • تجنب الجمع'
+          : severity === 'caution'
+          ? 'تنبيه • احتياط عند الاستعمال'
+          : severity === 'safe'
+          ? 'توافق آمن 100%'
+          : 'نشرة غير متوفرة • استشر الطبيب'
+      );
+    }
+    if (activeLang === 'darija') {
+      return selectedDrug?.badgeTagDarija || (
+        severity === 'danger'
+          ? 'خطر مميت • ممنوع الجمع'
+          : severity === 'caution'
+          ? 'رد بالك • احتياطات خاصة'
+          : severity === 'safe'
+          ? 'مسموح وسليم 100%'
+          : 'ورقة ما كايناش • سوّل الطبيب'
+      );
+    }
+    if (activeLang === 'en') {
+      return selectedDrug?.badgeTagEn || (
+        severity === 'danger'
+          ? 'Critical Hazard • Avoid'
+          : severity === 'caution'
+          ? 'Caution • Special Precautions'
+          : severity === 'safe'
+          ? 'Safe & Compatible'
+          : 'Leaflet Missing • Ask Doctor'
+      );
+    }
+    return selectedDrug?.badgeTagFr || (
+      severity === 'danger'
+        ? 'Danger Vital • Éviter'
+        : severity === 'caution'
+        ? 'Vigilance • Précautions Requises'
+        : severity === 'safe'
+        ? 'Association Sécurisée'
+        : 'Notice Manquante • Demandez au Médecin'
+    );
+  };
+
   // Severity full-card styling palette (ENTIRE CARD INTENSELY COLORED AS REQUESTED)
   const severityBadge = selectedDrug
     ? {
@@ -133,14 +183,7 @@ export default function NoticeInteractionRadar({
           subBox: 'bg-white/85 border border-emerald-300 text-emerald-950 shadow-xs',
           icon: ShieldCheck,
           color: 'text-emerald-700',
-          tag:
-            activeLang === 'ar'
-              ? 'توافق آمن 100%'
-              : activeLang === 'darija'
-              ? 'مسموح وسليم 100%'
-              : activeLang === 'en'
-              ? 'Safe & Compatible'
-              : 'Association Sécurisée',
+          tag: getDynamicBadgeTag('safe'),
         },
         caution: {
           cardBg: 'bg-amber-100 border-2 border-amber-400 text-amber-950 shadow-md ring-4 ring-amber-300/40',
@@ -148,14 +191,7 @@ export default function NoticeInteractionRadar({
           subBox: 'bg-white/85 border border-amber-300 text-amber-950 shadow-xs',
           icon: Clock,
           color: 'text-amber-700',
-          tag:
-            activeLang === 'ar'
-              ? 'تنبيه • فصل الجرعات'
-              : activeLang === 'darija'
-              ? 'رد بالك • فرق بيناتهم'
-              : activeLang === 'en'
-              ? 'Caution • Shift 2 Hours'
-              : 'Vigilance • Décalage 2H',
+          tag: getDynamicBadgeTag('caution'),
         },
         danger: {
           cardBg: 'bg-red-100 border-2 border-red-400 text-red-950 shadow-md ring-4 ring-red-300/40',
@@ -163,14 +199,7 @@ export default function NoticeInteractionRadar({
           subBox: 'bg-white/85 border border-red-300 text-red-950 shadow-xs',
           icon: ShieldAlert,
           color: 'text-red-700',
-          tag:
-            activeLang === 'ar'
-              ? 'خطر حرج • تجنب الجمع'
-              : activeLang === 'darija'
-              ? 'خطر مميت • ممنوع الجمع'
-              : activeLang === 'en'
-              ? 'Critical Hazard • Avoid'
-              : 'Danger Vital • Éviter',
+          tag: getDynamicBadgeTag('danger'),
         },
         missing: {
           cardBg: 'bg-amber-100 border-2 border-amber-400 text-amber-950 shadow-md ring-4 ring-amber-300/40',
@@ -178,14 +207,7 @@ export default function NoticeInteractionRadar({
           subBox: 'bg-white/85 border border-amber-300 text-amber-950 shadow-xs',
           icon: FileQuestion,
           color: 'text-amber-800',
-          tag:
-            activeLang === 'ar'
-              ? 'نشرة غير متوفرة • استشر الطبيب'
-              : activeLang === 'darija'
-              ? 'ورقة ما كايناش • سوّل الطبيب'
-              : activeLang === 'en'
-              ? 'Leaflet Missing • Ask Doctor'
-              : 'Notice Manquante • Demandez au Médecin',
+          tag: getDynamicBadgeTag('missing'),
         },
       }[selectedDrug.severity]
     : null;
