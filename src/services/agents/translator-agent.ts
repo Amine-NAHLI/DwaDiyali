@@ -11,7 +11,8 @@ import { LocalizedMedicationData } from '@/lib/medication-i18n';
 export class TranslatorAgent {
   public generateLocalizedData(
     parsed: ParsedMonography,
-    lang: SupportedLanguage
+    lang: SupportedLanguage,
+    userName?: string
   ): LocalizedMedicationData {
     const isDarija = lang === 'darija';
     const isArabic = lang === 'ar';
@@ -27,7 +28,8 @@ export class TranslatorAgent {
       cleanName,
       activeSubstance,
       primaryIndication,
-      lang
+      lang,
+      userName
     );
 
     // 2. Génération dynamique des 3 phases biologiques selon la forme et la substance
@@ -124,18 +126,24 @@ export class TranslatorAgent {
     name: string,
     substance: string,
     indication: string,
-    lang: SupportedLanguage
+    lang: SupportedLanguage,
+    userName?: string
   ): string {
+    const cleanUser = (userName || '').trim();
     if (lang === 'darija') {
-      return `سلام عليكم ! هذا دوا ${name} لي فيه المادة الفعالة ${substance}. كيتستعمل خصيصاً باش يعالج ${indication}. هبط ف الصفحة باش تتبع طريقة الشريب والاحتياطات، وف كل جزء ورك على زر الشرح الصوتي.`;
+      const greeting = cleanUser ? `سلام ${cleanUser} !` : 'سلام عليكم !';
+      return `${greeting} هذا دوا ${name} لي فيه المادة الفعالة ${substance}. كيتستعمل خصيصاً باش يعالج ${indication}. هبط ف الصفحة باش تتبع طريقة الشريب والاحتياطات، وف كل جزء ورك على زر الشرح الصوتي.`;
     }
     if (lang === 'ar') {
-      return `أهلاً بك ! هذا دواء ${name} الذي يحتوي على المادة الفعالة ${substance}. يوصف لعلاج ${indication}. اتبع الإرشادات وتناول الجرعات المحددة بدقة. انقر على زر الشرح الصوتي في كل قسم.`;
+      const greeting = cleanUser ? `أهلاً بك يا ${cleanUser} !` : 'أهلاً بك !';
+      return `${greeting} هذا دواء ${name} الذي يحتوي على المادة الفعالة ${substance}. يوصف لعلاج ${indication}. اتبع الإرشادات وتناول الجرعات المحددة بدقة. انقر على زر الشرح الصوتي في كل قسم.`;
     }
     if (lang === 'en') {
-      return `Hello! This is the verified patient guide for ${name} containing ${substance}. It is indicated for ${indication}. Follow the step-by-step instructions and tap any voice button for audio explanations.`;
+      const greeting = cleanUser ? `Hello ${cleanUser}!` : 'Hello!';
+      return `${greeting} This is the verified patient guide for ${name} containing ${substance}. It is indicated for ${indication}. Follow the step-by-step instructions and tap any voice button for audio explanations.`;
     }
-    return `Bonjour ! Voici la fiche patient de ${name} contenant la substance active ${substance}, indiquée pour ${indication}. Suivez les conseils d'administration et écoutez le guide vocal à chaque étape.`;
+    const greeting = cleanUser ? `Bonjour ${cleanUser} !` : 'Bonjour !';
+    return `${greeting} Voici la fiche patient de ${name} contenant la substance active ${substance}, indiquée pour ${indication}. Suivez les conseils d'administration et écoutez le guide vocal à chaque étape.`;
   }
 
   private buildDynamicPhases(

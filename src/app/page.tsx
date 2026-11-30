@@ -15,16 +15,40 @@ import {
   Smartphone,
   ClipboardCheck,
   Lock,
+  User,
 } from 'lucide-react';
 import { useApp } from '@/lib/app-state';
 import { SupportedLanguage } from '@/types/medication';
 import { detectSpokenLanguage, audioManager } from '@/lib/audio';
+import { SCAN_GUIDANCE_GREETINGS } from '@/app/scan/page';
 
-const WELCOME_GREETINGS: Record<SupportedLanguage, string> = {
-  darija: "سلام ! مرحبا بك ! أنا دكتور بيلي، فرحان بزاف حينت غادي نعاونك تفهم الدوا ديالك بطريقة ساهلة ومفهومة. يلا نبداو بكل حماس !",
-  ar: "أهلاً وسهلاً بك ! أنا الدكتور بيلي، مرشدك الطبي الذكي. سأشرح لك نشرات الأدوية بكل وضوح وأمان لنضمن صحتك دائماً. هيا بنا نبدأ !",
-  fr: "Bonjour ! Ravi de faire votre connaissance ! Je suis Dr. Pilly, votre guide médical interactif. Ensemble, nous allons décrypter tous vos médicaments en toute simplicité. C'est parti !",
-  en: "Hello! So wonderful to meet you! I am Dr. Pilly, your personal medical guide. Together, we will make understanding your prescriptions simple, clear, and safe. Let's get started!",
+export function getWelcomeGreeting(lang: SupportedLanguage, name?: string): string {
+  const cleanName = (name || '').trim();
+  if (lang === 'darija') {
+    return cleanName
+      ? `سلام ${cleanName} ! مرحبا بك ! أنا دكتور بيلي، فرحان بزاف حينت غادي نعاونك تفهم الدوا ديالك بطريقة ساهلة ومفهومة. يلا نبداو بكل حماس !`
+      : `سلام ! مرحبا بك ! أنا دكتور بيلي، فرحان بزاف حينت غادي نعاونك تفهم الدوا ديالك بطريقة ساهلة ومفهومة. يلا نبداو بكل حماس !`;
+  }
+  if (lang === 'ar') {
+    return cleanName
+      ? `أهلاً وسهلاً بك يا ${cleanName} ! أنا الدكتور بيلي، مرشدك الطبي الذكي. سأشرح لك نشرات الأدوية بكل وضوح وأمان لنضمن صحتك دائماً. هيا بنا نبدأ !`
+      : `أهلاً وسهلاً بك ! أنا الدكتور بيلي، مرشدك الطبي الذكي. سأشرح لك نشرات الأدوية بكل وضوح وأمان لنضمن صحتك دائماً. هيا بنا نبدأ !`;
+  }
+  if (lang === 'en') {
+    return cleanName
+      ? `Hello ${cleanName}! So wonderful to meet you! I am Dr. Pilly, your personal medical guide. Together, we will make understanding your prescriptions simple, clear, and safe. Let's get started!`
+      : `Hello! So wonderful to meet you! I am Dr. Pilly, your personal medical guide. Together, we will make understanding your prescriptions simple, clear, and safe. Let's get started!`;
+  }
+  return cleanName
+    ? `Bonjour ${cleanName} ! Ravi de faire votre connaissance ! Je suis Dr. Pilly, votre guide médical interactif. Ensemble, nous allons décrypter tous vos médicaments en toute simplicité. C'est parti !`
+    : `Bonjour ! Ravi de faire votre connaissance ! Je suis Dr. Pilly, votre guide médical interactif. Ensemble, nous allons décrypter tous vos médicaments en toute simplicité. C'est parti !`;
+}
+
+export const WELCOME_GREETINGS: Record<SupportedLanguage, string> = {
+  darija: getWelcomeGreeting('darija'),
+  ar: getWelcomeGreeting('ar'),
+  fr: getWelcomeGreeting('fr'),
+  en: getWelcomeGreeting('en'),
 };
 
 const PAGE_TEXTS: Record<
@@ -38,6 +62,9 @@ const PAGE_TEXTS: Record<
     voicePrompt: string;
     parlerBtn: string;
     continueBtn: string;
+    nameInputLabel: string;
+    nameInputPlaceholder: string;
+    nameInputHint: string;
     cards: Record<
       SupportedLanguage,
       { title: string; sub: string; region: string }
@@ -55,6 +82,9 @@ const PAGE_TEXTS: Record<
     voicePrompt: "Vous préférez parler ? Cliquez sur",
     parlerBtn: "Parler",
     continueBtn: "Continuer vers le scanner de médicament",
+    nameInputLabel: "Comment vous appelez-vous ?",
+    nameInputPlaceholder: "Votre prénom (ex : Amine, Sarah...)",
+    nameInputHint: "Dr. Pilly vous appellera par votre prénom",
     cards: {
       fr: { title: "Français", sub: "Notice & Posologie", region: "Langue officielle" },
       darija: { title: "Darija", sub: "الدارجة المغربية", region: "Maroc / Maghreb" },
@@ -77,6 +107,9 @@ const PAGE_TEXTS: Record<
     voicePrompt: "كتفضل تهضر ؟ ورّك على",
     parlerBtn: "تكلم",
     continueBtn: "المتابعة إلى ماسح الدواء",
+    nameInputLabel: "شنو سميتك ؟ (اختياري)",
+    nameInputPlaceholder: "الاسم ديالك (مثال: أمين، سارة...)",
+    nameInputHint: "باش دكتور بيلي يعيط ليك بسميتك",
     cards: {
       fr: { title: "الفرنسية", sub: "نشرة الدواء والجرعات", region: "اللغة الرسمية" },
       darija: { title: "الدارجة المغربية", sub: "شرح بالدارجة وساهل", region: "المغرب الكبير" },
@@ -99,6 +132,9 @@ const PAGE_TEXTS: Record<
     voicePrompt: "هل تفضل التحدث ؟ انقر على",
     parlerBtn: "تحدث",
     continueBtn: "المتابعة إلى ماسح الأدوية",
+    nameInputLabel: "ما هو اسمك الكريم ؟ (اختياري)",
+    nameInputPlaceholder: "اكتب اسمك هنا (مثال: أمين، فاطمة...)",
+    nameInputHint: "ليخاطبك الدكتور بيلي باسمك شخصياً",
     cards: {
       fr: { title: "الفرنسية", sub: "النشرة والجرعات الدوائية", region: "اللغة الرسمية" },
       darija: { title: "الدارجة المغربية", sub: "اللهجة المغربية المبسطة", region: "المغرب العربي" },
@@ -121,6 +157,9 @@ const PAGE_TEXTS: Record<
     voicePrompt: "Prefer to speak? Click on",
     parlerBtn: "Speak",
     continueBtn: "Continue to medicine scanner",
+    nameInputLabel: "What is your name? (Optional)",
+    nameInputPlaceholder: "Your name (e.g. Alex, Sarah...)",
+    nameInputHint: "Dr. Pilly will address you by name",
     cards: {
       fr: { title: "French", sub: "Leaflet & Dosage", region: "Official language" },
       darija: { title: "Darija", sub: "Moroccan Dialect", region: "Morocco / Maghreb" },
@@ -148,7 +187,7 @@ const LANGUAGES: Array<{
 
 export default function HomePage() {
   const router = useRouter();
-  const { setLanguage } = useApp();
+  const { setLanguage, userName, setUserName } = useApp();
 
   // Screen 1: Start phase -> when false, show initial clean landing. When true, show language choices.
   const [hasStarted, setHasStarted] = useState(false);
@@ -159,6 +198,7 @@ export default function HomePage() {
   // Active language for texts (defaults to 'fr' until user clicks or speaks)
   const activeLang: SupportedLanguage = selectedLang || 'fr';
   const currentTexts = PAGE_TEXTS[activeLang];
+  const welcomeSpeech = getWelcomeGreeting(activeLang, userName);
 
   // Voice detection state
   const [isListening, setIsListening] = useState(false);
@@ -166,28 +206,35 @@ export default function HomePage() {
 
   // Prefetch audio greetings on mount so button clicks play in 0ms instant response
   useEffect(() => {
-    audioManager.prefetch(WELCOME_GREETINGS.fr, 'fr');
-    audioManager.prefetch(WELCOME_GREETINGS.darija, 'darija');
-    audioManager.prefetch(WELCOME_GREETINGS.ar, 'ar');
-    audioManager.prefetch(WELCOME_GREETINGS.en, 'en');
-  }, []);
+    (['fr', 'darija', 'ar', 'en'] as SupportedLanguage[]).forEach((l) => {
+      audioManager.prefetch(getWelcomeGreeting(l, userName), l);
+      audioManager.prefetch(SCAN_GUIDANCE_GREETINGS[l], l);
+    });
+  }, [userName]);
 
   const handleStartExperience = () => {
     audioManager.unlock();
     setHasStarted(true);
   };
 
+  const handleNameChange = (val: string) => {
+    setUserName(val);
+    (['fr', 'darija', 'ar', 'en'] as SupportedLanguage[]).forEach((l) => {
+      audioManager.prefetch(getWelcomeGreeting(l, val), l);
+    });
+  };
+
   const handleSelectLanguage = (lang: SupportedLanguage) => {
     setSelectedLang(lang);
     setLanguage(lang);
-    const greeting = WELCOME_GREETINGS[lang];
+    const greeting = getWelcomeGreeting(lang, userName);
     if (greeting) {
       audioManager.speak(greeting, lang);
     }
   };
 
   const handleReplayGreeting = () => {
-    const greeting = WELCOME_GREETINGS[activeLang];
+    const greeting = getWelcomeGreeting(activeLang, userName);
     if (greeting) {
       audioManager.speak(greeting, activeLang);
     }
@@ -207,7 +254,7 @@ export default function HomePage() {
       setLanguage(result.language);
       setVoiceNotice(`Langue reconnue : ${result.language.toUpperCase()}`);
 
-      const greeting = WELCOME_GREETINGS[result.language];
+      const greeting = getWelcomeGreeting(result.language, userName);
       if (greeting) {
         audioManager.speak(greeting, result.language);
       }
@@ -310,7 +357,7 @@ export default function HomePage() {
                     mood="happy"
                     autoSpeak={false}
                     language={activeLang}
-                    speechText={WELCOME_GREETINGS[activeLang]}
+                    speechText={welcomeSpeech}
                   />
                 </div>
 
@@ -333,6 +380,33 @@ export default function HomePage() {
                   {currentTexts.titlePre}{' '}
                   <span className="text-blue-600">{currentTexts.titleHighlight}</span>
                 </h1>
+
+                {/* User Name Input Card */}
+                <div className="bg-white p-3.5 sm:p-4 rounded-2xl border border-slate-200/90 shadow-2xs space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label htmlFor="user-name" className="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                      <User className="size-3.5 text-blue-600" />
+                      <span>{currentTexts.nameInputLabel}</span>
+                    </label>
+                    <span className="text-[11px] text-slate-400 font-medium">
+                      {currentTexts.nameInputHint}
+                    </span>
+                  </div>
+                  <div className="relative">
+                    <input
+                      id="user-name"
+                      type="text"
+                      value={userName}
+                      onChange={(e) => handleNameChange(e.target.value)}
+                      placeholder={currentTexts.nameInputPlaceholder}
+                      maxLength={35}
+                      className="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs sm:text-sm font-semibold text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 focus:bg-white transition-all"
+                    />
+                    {userName && (
+                      <span className="absolute right-3 top-1/2 -translate-y-1/2 size-2 rounded-full bg-emerald-500 animate-pulse" />
+                    )}
+                  </div>
+                </div>
 
                 {/* 4 Stacked Language Selection Cards */}
                 <div className="space-y-3">

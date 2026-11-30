@@ -121,6 +121,67 @@ function normalizeSpeechText(rawText: string, language: string): string {
       text = text.replace(reg, arabic);
     }
 
+    // Popular Moroccan & Arabic names transliteration for native phonetics in Darija / Arabic
+    const nameMap: Record<string, string> = {
+      amine: 'أمين',
+      amin: 'أمين',
+      sarah: 'سارة',
+      sara: 'سارة',
+      mehdi: 'مهدي',
+      mohamed: 'محمد',
+      mohammed: 'محمد',
+      ahmed: 'أحمد',
+      youssef: 'يوسف',
+      yassine: 'ياسين',
+      yassin: 'ياسين',
+      karim: 'كريم',
+      ali: 'علي',
+      omar: 'عمر',
+      hamza: 'حمزة',
+      anas: 'أنس',
+      adam: 'آدم',
+      ayoub: 'أيوب',
+      soufiane: 'سفيان',
+      bilal: 'بلال',
+      salma: 'سلمى',
+      fatima: 'فاطمة',
+      khadija: 'خديجة',
+      meriem: 'مريم',
+      meryem: 'مريم',
+      imane: 'إيمان',
+      iman: 'إيمان',
+      hajar: 'هاجر',
+      chaimae: 'شيماء',
+      chaymae: 'شيماء',
+      chaima: 'شيماء',
+      zineb: 'زينب',
+      asmae: 'أسماء',
+      asma: 'أسماء',
+      nour: 'نور',
+      leila: 'ليلى',
+      layla: 'ليلى',
+      hassan: 'حسن',
+      houssam: 'حسام',
+      nabil: 'نبيل',
+      tarik: 'طارق',
+      tariq: 'طارق',
+      said: 'سعيد',
+      rachid: 'رشيد',
+      mourad: 'مراد',
+      walid: 'وليد',
+      zakaria: 'زكرياء',
+      othmane: 'عثمان',
+      driss: 'إدريس',
+      idriss: 'إدريس',
+      badr: 'بدر',
+      samir: 'سمير',
+    };
+
+    for (const [latinName, arabicName] of Object.entries(nameMap)) {
+      const reg = new RegExp(`\\b${latinName}\\b`, 'gi');
+      text = text.replace(reg, arabicName);
+    }
+
     // 4. Remove Latin parentheses like (RACIPER), (DIFAL), (EFFIPRED)
     text = text.replace(/\([A-Za-z0-9\s-]+\)/g, '');
 
@@ -133,8 +194,7 @@ function normalizeSpeechText(rawText: string, language: string): string {
     text = text.replace(/;/g, '؛');
     text = text.replace(/[:]/g, ' : ');
 
-    // 6. Clean up any remaining isolated English words or symbols that confuse ElevenLabs Arabic
-    text = text.replace(/[A-Za-z]+/g, '');
+    // 6. Clean up stray parentheses and extra whitespace (keep valid Latin names for ElevenLabs multilingual)
     text = text.replace(/[()]/g, '');
     text = text.replace(/\s{2,}/g, ' ').trim();
   } else if (language === 'fr') {

@@ -29,7 +29,8 @@ export class MedicationOrchestrator {
     medId: string,
     lang: SupportedLanguage,
     userCountryCode: string = 'MA',
-    injectedMedication?: Medication | null
+    injectedMedication?: Medication | null,
+    userName?: string
   ): OrchestrationResponse {
     const metaBase = {
       appName: 'DwaDiyali',
@@ -38,7 +39,9 @@ export class MedicationOrchestrator {
       timestamp: Date.now(),
     };
 
-    if (!medId && !injectedMedication) {
+    const cleanId = (medId || injectedMedication?.id || '').toLowerCase().trim();
+
+    if (!cleanId && !injectedMedication) {
       return {
         found: false,
         medication: null,
@@ -48,58 +51,80 @@ export class MedicationOrchestrator {
       };
     }
 
-    // 0. Si un médicament injecté en direct est fourni (ex: analyse OCR/Vision récente)
-    if (injectedMedication) {
-      medicationRepository.registerDynamicMedication(injectedMedication);
-      const parsed = parserAgent.parseMedicationObject(injectedMedication);
-      const localized = translatorAgent.generateLocalizedData(parsed, lang);
-      medicationRepository.registerDynamicMedication(injectedMedication, { [lang]: localized });
-
-      const safetyAudit = safetyAgent.auditSafety(
-        injectedMedication.id,
-        userCountryCode,
-        localized.contre_indications,
-        localized.mises_en_garde
-      );
-
-      return {
-        found: true,
-        medication: injectedMedication,
-        localizedData: localized,
-        safetyAudit,
-        meta: { ...metaBase, source: 'ai_synthesized_monography' },
-      };
-    }
-
-    // 1. Recherche dans le Repository certifié
-    const dbResult = medicationRepository.getFullEntry(medId, lang);
+    // 1. RECHERCHE PRIORITAIRE dans le Référentiel Certifié Multilingue (LOCALIZED_MEDICATIONS)
+    // Garantit que l'Anglais, l'Arabe, la Darija et le Français sont purs et 100% conformes
+    const dbResult = medicationRepository.getFullEntry(cleanId, lang);
 
     if (dbResult.found && dbResult.localizedData) {
+      // Si un prénom d'utilisateur est disponible, personnaliser le message du Dr. Pilly
+      let locData = dbResult.localizedData;
+      if (userName && userName.trim()) {
+        const u = userName.trim();
+        let personalizedIntro = locData.introSpeech;
+        if (lang === 'fr') {
+          if (/^Bonjour\s*!/i.test(locData.introSpeech)) {
+            personalizedIntro = locData.introSpeech.replace(/^Bonjour\s*!/i, `Bonjour ${u} !`);
+          } else {
+            personalizedIntro = `Bonjour ${u} ! ${locData.introSpeech}`;
+          }
+        } else if (lang === 'en') {
+          if (/^Hello\s*!/i.test(locData.introSpeech)) {
+            personalizedIntro = locData.introSpeech.replace(/^Hello\s*!/i, `Hello ${u}!`);
+          } else if (/^Welcome\s*(to)?/i.test(locData.introSpeech)) {
+            personalizedIntro = locData.introSpeech.replace(/^Welcome\s*(to)?/i, `Hello ${u}! Welcome to`);
+          } else {
+            personalizedIntro = `Hello ${u}! ${locData.introSpeech}`;
+          }
+        } else if (lang === 'darija') {
+          if (/^(سلام\s* عليكم\s*!|سلام\s*!)/i.test(locData.introSpeech)) {
+            personalizedIntro = locData.introSpeech.replace(/^(سلام\s* عليكم\s*!|سلام\s*!)/i, `سلام ${u} !`);
+          } else {
+            personalizedIntro = `سلام ${u} ! ${locData.introSpeech}`;
+          }
+        } else if (lang === 'ar') {
+          if (/^(مرحباً\s*بك\s*!|أهلاً\s*بك\s*!|أهلاً\s*وسهلاً\s*بك\s*!)/i.test(locData.introSpeech)) {
+            personalizedIntro = locData.introSpeech.replace(/^(مرحباً\s*بك\s*!|أهلاً\s*بك\s*!|أهلاً\s*وسهلاً\s*بك\s*!)/i, `أهلاً وسهلاً بك يا ${u} !`);
+          } else {
+            personalizedIntro = `أهلاً وسهلاً بك يا ${u} ! ${locData.introSpeech}`;
+          }
+        }
+
+        locData = {
+          ...locData,
+          introSpeech: personalizedIntro,
+          sectionExplanations: {
+            ...locData.sectionExplanations,
+            hero: personalizedIntro,
+          },
+        };
+      }
+
       const safetyAudit = safetyAgent.auditSafety(
-        medId,
+        cleanId,
         userCountryCode,
-        dbResult.localizedData.contre_indications,
-        dbResult.localizedData.mises_en_garde
+        locData.contre_indications,
+        locData.mises_en_garde
       );
 
       return {
         found: true,
         medication: dbResult.medication,
-        localizedData: dbResult.localizedData,
+        localizedData: locData,
         safetyAudit,
         meta: { ...metaBase, source: 'certified_database' },
       };
     }
 
-    // 2. Si le médicament de base existe mais sans localisation complète pré-enregistrée
-    const rawMed = medicationRepository.getMedicationById(medId);
-    if (rawMed) {
-      const parsed = parserAgent.parseMedicationObject(rawMed);
-      const localized = translatorAgent.generateLocalizedData(parsed, lang);
-      medicationRepository.registerDynamicMedication(rawMed, { [lang]: localized });
+    // 2. Si le médicament a été scanné en direct (OCR/Vision) et n'est pas encore dans le référentiel certifié
+    const targetMed = injectedMedication || medicationRepository.getMedicationById(cleanId);
+    if (targetMed) {
+      medicationRepository.registerDynamicMedication(targetMed);
+      const parsed = parserAgent.parseMedicationObject(targetMed);
+      let localized = translatorAgent.generateLocalizedData(parsed, lang, userName);
+      medicationRepository.registerDynamicMedication(targetMed, { [lang]: localized });
 
       const safetyAudit = safetyAgent.auditSafety(
-        rawMed.id,
+        targetMed.id,
         userCountryCode,
         localized.contre_indications,
         localized.mises_en_garde
@@ -107,7 +132,7 @@ export class MedicationOrchestrator {
 
       return {
         found: true,
-        medication: rawMed,
+        medication: targetMed,
         localizedData: localized,
         safetyAudit,
         meta: { ...metaBase, source: 'ai_synthesized_monography' },

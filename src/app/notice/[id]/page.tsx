@@ -23,7 +23,7 @@ const EMERGENCY_SERVICES: Record<string, CountryEmergency> = GLOBAL_EMERGENCY_DI
 
 function NoticeDetailContent() {
   const params = useParams();
-  const { language } = useApp();
+  const { language, userName } = useApp();
   const medId = (params?.id as string) || '';
 
   const activeLang: SupportedLanguage = language || 'darija';
@@ -47,8 +47,8 @@ function NoticeDetailContent() {
 
   // Master Orchestration Pipeline
   const orchestration = useMemo(() => {
-    return orchestrator.orchestrate(medId, activeLang, 'MA', sessionMed);
-  }, [medId, activeLang, sessionMed]);
+    return orchestrator.orchestrate(medId, activeLang, 'MA', sessionMed, userName);
+  }, [medId, activeLang, sessionMed, userName]);
 
   // Audio State & Explanations
   const [isSpeaking, setIsSpeaking] = useState(false);

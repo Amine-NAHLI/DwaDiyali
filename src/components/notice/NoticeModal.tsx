@@ -8,9 +8,6 @@ import {
   CheckCircle2,
   Search,
   X,
-  Copy,
-  Check,
-  Printer,
   Pill,
   Clock,
   Ban,
@@ -20,7 +17,6 @@ import {
   FileCheck,
   AlertTriangle,
   Volume2,
-  Download,
   ScrollText,
 } from 'lucide-react';
 
@@ -63,112 +59,12 @@ export default function NoticeModal({
 
   const isNoticeSpeaking = isSpeaking && explainingSection === 'notice';
 
-  // Direct download of the authentic, complete official leaflet
-  const handleDownloadNoticeFile = () => {
-    const rawMed: any = medication || {};
-    const fullIndications = rawMed.indications_therapeutiques
-      ? Object.entries(rawMed.indications_therapeutiques)
-          .map(([k, v]) => `• ${k} :\n  ${Array.isArray(v) ? v.join('\n  ') : v}`)
-          .join('\n\n')
-      : loc.indications.map((ind, i) => `${i + 1}. ${ind}`).join('\n');
-
-    const fullPosology = rawMed.posologie_et_mode_administration
-      ? `${rawMed.posologie_et_mode_administration.mode_administration || loc.posologie.mode_administration}\n\nPosologies détaillées :\n${
-          rawMed.posologie_et_mode_administration.posologies_detaillees
-            ? Object.entries(rawMed.posologie_et_mode_administration.posologies_detaillees)
-                .map(([pk, pv]) => `• ${pk} : ${pv}`)
-                .join('\n')
-            : loc.posologie.doses.map((d) => `• ${d.pathologie} : ${d.dose}`).join('\n')
-        }\n\nEn cas d'oubli : ${rawMed.posologie_et_mode_administration.conduite_en_cas_doubli || loc.posologie.oubli}\nEn cas de surdosage : ${rawMed.posologie_et_mode_administration.conduite_en_cas_de_surdosage || loc.posologie.surdosage}`
-      : `${loc.posologie.mode_administration}\n${loc.posologie.doses.map((d) => `• ${d.pathologie} : ${d.dose}`).join('\n')}\nEn cas d'oubli : ${loc.posologie.oubli}\nEn cas de surdosage : ${loc.posologie.surdosage}`;
-
-    const docText = `================================================================================
-ROYAUME DU MAROC - MINISTÈRE DE LA SANTÉ ET DE LA PROTECTION SOCIALE
-DIRECTION DU MÉDICAMENT ET DE LA PHARMACIE (DMP)
-NOTICE THÉRAPEUTIQUE OFFICIELLE DE L'AUTORISATION DE MISE SUR LE MARCHÉ (AMM)
-================================================================================
-
-1. DÉNOMINATION DU MÉDICAMENT
-${loc.nom_commercial} ${loc.dosage}
-Forme pharmaceutique : ${loc.forme}
-Conditionnement : ${rawMed.conditionnement || 'Boîte officielle certifiée'}
-Code ATC : ${rawMed.classe_pharmaco_therapeutique?.split('Code ATC : ')[1] || 'A02BC05'}
-Statut de délivrance : ${loc.statut_delivrance}
-
---------------------------------------------------------------------------------
-2. COMPOSITION QUALITATIVE ET QUANTITATIVE
---------------------------------------------------------------------------------
-Substance active :
-${loc.composition.substance_active}
-
-Excipients de fabrication pharmaceutique :
-${loc.composition.excipients.join(', ')}
-${loc.composition.excipient_effet_notoire ? `Excipient à effet notoire : ${loc.composition.excipient_effet_notoire}` : ''}
-
---------------------------------------------------------------------------------
-3. DONNÉES CLINIQUES & INDICATIONS THÉRAPEUTIQUES
---------------------------------------------------------------------------------
-${fullIndications}
-
---------------------------------------------------------------------------------
-4. POSOLOGIE ET MODE D'ADMINISTRATION
---------------------------------------------------------------------------------
-${fullPosology}
-
---------------------------------------------------------------------------------
-5. CONTRE-INDICATIONS ET MISES EN GARDE
---------------------------------------------------------------------------------
-Contre-indications strictes :
-${(rawMed.contre_indications_strictes || loc.contre_indications).map((ci: string) => `• ${ci}`).join('\n')}
-
-Mises en garde spéciales et précautions d'emploi :
-${(rawMed.mises_en_garde_et_precautions || loc.mises_en_garde).map((mg: string) => `• ${mg}`).join('\n')}
-
-Interactions médicamenteuses :
-${rawMed.interactions_medicamenteuses ? rawMed.interactions_medicamenteuses.map((im: string) => `• ${im}`).join('\n') : 'Prendre l\'avis formel du médecin ou du pharmacien.'}
-
---------------------------------------------------------------------------------
-6. EFFETS INDÉSIRABLES ET PHARMACOVIGILANCE
---------------------------------------------------------------------------------
-Signes d'alerte immédiate (Arrêt du traitement et appel d'urgence) :
-${loc.effets_indesirables.urgents.map((u) => `[URGENT] ${u}`).join('\n')}
-
-Effets indésirables fréquents :
-${loc.effets_indesirables.frequents.map((f) => `• ${f}`).join('\n')}
-
---------------------------------------------------------------------------------
-7. DONNÉES PHARMACEUTIQUES & CONSERVATION
---------------------------------------------------------------------------------
-Conditions de conservation : ${loc.conditions_conservation}
-Durée de conservation : Voir date d'expiration imprimée sur la boîte.
-
---------------------------------------------------------------------------------
-8. INFORMATIONS ADMINISTRATIVES ET LÉGALES
---------------------------------------------------------------------------------
-Titulaire de l'AMM : ${rawMed.titulaire_amm || 'Laboratoire Agréé'}
-Fabricant : ${rawMed.fabricant || rawMed.titulaire_amm || 'Site Industriel Certifié'}
-Date de révision de la notice : ${rawMed.date_revision_notice || 'AMM en vigueur'}
-
-Document officiel archivé et exporté depuis l'application DwaDiyali (دوا ديالي).
-`;
-
-    const blob = new Blob([docText], { type: 'text/plain;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const link = document.createElement('a');
-    link.href = url;
-    link.download = `Notice_Officielle_${loc.nom_commercial.replace(/[\s/()]+/g, '_')}.txt`;
-    document.body.appendChild(link);
-    link.click();
-    document.body.removeChild(link);
-    URL.revokeObjectURL(url);
-  };
-
   const officialNoticeSections = [
     {
       id: 'composition',
       category: 'composition',
       title: ui.tabs.composition,
-      badge: activeLang === 'darija' ? 'المادة الفعالة' : activeLang === 'ar' ? 'المادة الفعالة' : 'Principe Actif',
+      badge: activeLang === 'darija' ? 'المادة الفعالة' : activeLang === 'ar' ? 'المادة الفعالة' : activeLang === 'en' ? 'Active Ingredient' : 'Principe Actif',
       icon: Pill,
       iconColor: 'text-blue-600 bg-blue-50 border-blue-200',
       summaryText: loc.composition.substance_active,
@@ -181,7 +77,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
               </div>
               <div>
                 <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-blue-700 block">
-                  {activeLang === 'darija' ? 'المادة الفعالة المعتمدة' : activeLang === 'ar' ? 'المادة الفعالة المعتمدة' : 'SUBSTANCE ACTIVE VALIDÉE'}
+                  {activeLang === 'darija' ? 'المادة الفعالة المعتمدة' : activeLang === 'ar' ? 'المادة الفعالة المعتمدة' : activeLang === 'en' ? 'APPROVED ACTIVE SUBSTANCE' : 'SUBSTANCE ACTIVE VALIDÉE'}
                 </span>
                 <strong className="text-slate-900 text-sm block mt-0.5">
                   {loc.nom_commercial}
@@ -199,7 +95,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
               <AlertTriangle className="size-4 text-amber-600 shrink-0 mt-0.5" />
               <div>
                 <strong className="block text-amber-900 text-xs font-bold">
-                  {activeLang === 'darija' ? 'تنبيه خاص بالمكونات :' : activeLang === 'ar' ? 'تنبيه بشأن المكونات :' : 'Excipient à effet notoire :'}
+                  {activeLang === 'darija' ? 'تنبيه خاص بالمكونات :' : activeLang === 'ar' ? 'تنبيه بشأن المكونات :' : activeLang === 'en' ? 'Ingredient Alert:' : 'Excipient à effet notoire :'}
                 </strong>
                 <span className="text-[11px]">{loc.composition.excipient_effet_notoire}</span>
               </div>
@@ -208,7 +104,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
 
           <div className="space-y-2 pt-1">
             <strong className="text-slate-900 block font-bold text-xs uppercase tracking-wide">
-              {activeLang === 'darija' ? 'المكونات والمواد المساعدة ف الصنع :' : activeLang === 'ar' ? 'المكونات غير الفعالة والمواد المساعدة :' : 'EXCIPIENTS DE FABRICATION PHARMACEUTIQUE :'}
+              {activeLang === 'darija' ? 'المكونات والمواد المساعدة ف الصنع :' : activeLang === 'ar' ? 'المكونات غير الفعالة والمواد المساعدة :' : activeLang === 'en' ? 'PHARMACEUTICAL INACTIVE EXCIPIENTS:' : 'EXCIPIENTS DE FABRICATION PHARMACEUTIQUE :'}
             </strong>
             <div className="flex flex-wrap gap-2">
               {loc.composition.excipients.map((exc, idx) => (
@@ -225,7 +121,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
       id: 'indications',
       category: 'indications',
       title: ui.tabs.indications,
-      badge: activeLang === 'darija' ? 'دواعي العلاج' : activeLang === 'ar' ? 'دواعي العلاج' : 'Validé AMM',
+      badge: activeLang === 'darija' ? 'دواعي العلاج' : activeLang === 'ar' ? 'دواعي العلاج' : activeLang === 'en' ? 'Approved Indications' : 'Validé AMM',
       icon: CheckCircle2,
       iconColor: 'text-cyan-600 bg-cyan-50 border-cyan-200',
       summaryText: loc.indications[0] || '',
@@ -246,7 +142,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
       id: 'posologie',
       category: 'posologie',
       title: ui.tabs.posologie,
-      badge: activeLang === 'darija' ? 'طريقة الاستعمال' : activeLang === 'ar' ? 'الجرعات' : 'Posologie',
+      badge: activeLang === 'darija' ? 'طريقة الاستعمال' : activeLang === 'ar' ? 'الجرعات' : activeLang === 'en' ? 'Dosage' : 'Posologie',
       icon: Clock,
       iconColor: 'text-emerald-600 bg-emerald-50 border-emerald-200',
       summaryText: loc.posologie.mode_administration,
@@ -254,7 +150,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
         <div className="space-y-4 text-xs text-slate-700 leading-relaxed">
           <div className="p-4 rounded-2xl bg-blue-600 text-white shadow-sm space-y-1">
             <span className="text-[10px] font-mono uppercase tracking-wider text-blue-200 font-bold block">
-              {activeLang === 'darija' ? 'طريقة الشريب الأساسية' : activeLang === 'ar' ? 'طريقة التناول الأساسية' : "Mode d'administration fondamental"}
+              {activeLang === 'darija' ? 'طريقة الشريب الأساسية' : activeLang === 'ar' ? 'طريقة التناول الأساسية' : activeLang === 'en' ? 'Core Administration Method' : "Mode d'administration fondamental"}
             </span>
             <strong className="text-sm font-bold block">
               {loc.posologie.mode_administration}
@@ -264,7 +160,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
           {loc.posologie.doses.length > 0 && (
             <div className="space-y-2">
               <strong className="text-slate-900 block font-bold text-xs uppercase tracking-wide">
-                {activeLang === 'darija' ? 'المقدار حسب الحالة والعمر :' : activeLang === 'ar' ? 'الجرعات المعتمدة حسب الحالة :' : 'Doses recommandées par pathologie :'}
+                {activeLang === 'darija' ? 'المقدار حسب الحالة والعمر :' : activeLang === 'ar' ? 'الجرعات المعتمدة حسب الحالة :' : activeLang === 'en' ? 'Recommended doses by condition:' : 'Doses recommandées par pathologie :'}
               </strong>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                 {loc.posologie.doses.map((dose, idx) => (
@@ -280,13 +176,13 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <strong className="block text-slate-900 font-bold mb-1">
-                {activeLang === 'darija' ? 'ف حالة النسيان :' : activeLang === 'ar' ? 'في حالة نسيان الجرعة :' : "En cas d'oubli :"}
+                {activeLang === 'darija' ? 'ف حالة النسيان :' : activeLang === 'ar' ? 'في حالة نسيان الجرعة :' : activeLang === 'en' ? 'In case of missed dose:' : "En cas d'oubli :"}
               </strong>
               <p className="text-[11px] text-slate-600">{loc.posologie.oubli}</p>
             </div>
             <div className="p-3 rounded-xl bg-slate-50 border border-slate-200">
               <strong className="block text-slate-900 font-bold mb-1">
-                {activeLang === 'darija' ? 'ف حالة جرعة زايدة :' : activeLang === 'ar' ? 'في حالة تناول جرعة زائدة :' : 'En cas de surdosage :'}
+                {activeLang === 'darija' ? 'ف حالة جرعة زايدة :' : activeLang === 'ar' ? 'في حالة تناول جرعة زائدة :' : activeLang === 'en' ? 'In case of overdose:' : 'En cas de surdosage :'}
               </strong>
               <p className="text-[11px] text-slate-600">{loc.posologie.surdosage}</p>
             </div>
@@ -298,7 +194,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
       id: 'contre_indications',
       category: 'contre_indications',
       title: ui.tabs.contre_indications,
-      badge: activeLang === 'darija' ? 'ممنوع تماما' : activeLang === 'ar' ? 'موانع صارمة' : 'Interdictions',
+      badge: activeLang === 'darija' ? 'ممنوع تماما' : activeLang === 'ar' ? 'موانع صارمة' : activeLang === 'en' ? 'Forbidden' : 'Interdictions',
       icon: Ban,
       iconColor: 'text-red-600 bg-red-50 border-red-200',
       summaryText: loc.contre_indications[0] || '',
@@ -306,7 +202,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
         <div className="space-y-4 text-xs text-slate-700 leading-relaxed">
           <div className="p-3.5 rounded-2xl bg-red-50 border border-red-200 text-red-950 font-medium space-y-2">
             <strong className="block text-red-900 font-bold text-xs uppercase tracking-wide">
-              {activeLang === 'darija' ? 'ممنوع تاخد هاد الدوا فهاد الحالات نهائيا :' : activeLang === 'ar' ? 'يمنع استخدام الدواء قطعياً في الحالات التالية :' : 'NE JAMAIS PRENDRE CE MÉDICAMENT DANS LES CAS SUIVANTS :'}
+              {activeLang === 'darija' ? 'ممنوع تاخد هاد الدوا فهاد الحالات نهائيا :' : activeLang === 'ar' ? 'يمنع استخدام الدواء قطعياً في الحالات التالية :' : activeLang === 'en' ? 'NEVER TAKE THIS MEDICINE IN THE FOLLOWING CASES:' : 'NE JAMAIS PRENDRE CE MÉDICAMENT DANS LES CAS SUIVANTS :'}
             </strong>
             <ul className="space-y-1.5">
               {loc.contre_indications.map((ci: string, idx: number) => (
@@ -324,7 +220,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
       id: 'effets',
       category: 'effets',
       title: ui.tabs.effets,
-      badge: activeLang === 'darija' ? 'الأعراض واليقظة' : activeLang === 'ar' ? 'الآثار واليقظة' : 'Vigilance',
+      badge: activeLang === 'darija' ? 'الأعراض واليقظة' : activeLang === 'ar' ? 'الآثار واليقظة' : activeLang === 'en' ? 'Vigilance' : 'Vigilance',
       icon: Flame,
       iconColor: 'text-amber-600 bg-amber-50 border-amber-200',
       summaryText: loc.effets_indesirables.urgents[0] || '',
@@ -334,7 +230,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
             <div className="p-3.5 rounded-2xl bg-red-50 border-2 border-red-300 text-red-950 space-y-2">
               <strong className="block text-red-900 font-black flex items-center gap-2 text-xs">
                 <Flame className="size-4 text-red-600" />
-                {activeLang === 'darija' ? 'علامات كتفرض تحبس الدوا ف البلاصة وتتاصل بالطبيب :' : activeLang === 'ar' ? 'أعراض توجب إيقاف الدواء فوراً والاتصال بالطبيب :' : 'ARRÊT IMMÉDIAT DU TRAITEMENT & CONTACT MÉDECIN :'}
+                {activeLang === 'darija' ? 'علامات كتفرض تحبس الدوا ف البلاصة وتتاصل بالطبيب :' : activeLang === 'ar' ? 'أعراض توجب إيقاف الدواء فوراً والاتصال بالطبيب :' : activeLang === 'en' ? 'STOP IMMEDIATELY & CONTACT EMERGENCY DOCTOR:' : 'ARRÊT IMMÉDIAT DU TRAITEMENT & CONTACT MÉDECIN :'}
               </strong>
               <ul className="list-disc list-inside space-y-1 text-[11px] font-semibold">
                 {loc.effets_indesirables.urgents.map((eff: string, idx: number) => (
@@ -347,7 +243,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
           {loc.effets_indesirables.frequents.length > 0 && (
             <div className="p-3.5 rounded-2xl bg-slate-50 border border-slate-200 space-y-1.5">
               <strong className="block text-slate-900 font-bold text-xs">
-                {activeLang === 'darija' ? 'أعراض خفيفة وعادية تقدر تظهر ف البداية :' : activeLang === 'ar' ? 'آثار جانبية محتملة وشائعة لكنها خفيفة :' : "Effets fréquents mais bénins :"}
+                {activeLang === 'darija' ? 'أعراض خفيفة وعادية تقدر تظهر ف البداية :' : activeLang === 'ar' ? 'آثار جانبية محتملة وشائعة لكنها خفيفة :' : activeLang === 'en' ? 'Common but mild side effects:' : "Effets fréquents mais bénins :"}
               </strong>
               <ul className="list-disc list-inside space-y-0.5 text-[11px] text-slate-600">
                 {loc.effets_indesirables.frequents.map((eff: string, idx: number) => (
@@ -362,8 +258,8 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
     {
       id: 'legal',
       category: 'legal',
-      title: activeLang === 'darija' ? '6. شروط الحفظ والترخيص الرسمي' : activeLang === 'ar' ? '6. الحفظ والترخيص الرسمي' : '6. Conservation, AMM & Traçabilité',
-      badge: activeLang === 'darija' ? 'قانوني' : activeLang === 'ar' ? 'معتمد' : 'Légal AMM',
+      title: activeLang === 'darija' ? '6. شروط الحفظ والترخيص الرسمي' : activeLang === 'ar' ? '6. الحفظ والترخيص الرسمي' : activeLang === 'en' ? '6. Storage, Regulatory Status & Traceability' : '6. Conservation, AMM & Traçabilité',
+      badge: activeLang === 'darija' ? 'قانوني' : activeLang === 'ar' ? 'معتمد' : activeLang === 'en' ? 'Official' : 'Légal AMM',
       icon: Building2,
       iconColor: 'text-purple-600 bg-purple-50 border-purple-200',
       summaryText: loc.conditions_conservation,
@@ -373,7 +269,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
             <Thermometer className="size-5 text-blue-600 shrink-0" />
             <div>
               <strong className="text-slate-900 block font-bold">
-                {activeLang === 'darija' ? 'شروط الحفظ :' : activeLang === 'ar' ? 'شروط الحفظ والتخزين :' : 'Conditions de Conservation :'}
+                {activeLang === 'darija' ? 'شروط الحفظ :' : activeLang === 'ar' ? 'شروط الحفظ والتخزين :' : activeLang === 'en' ? 'Storage conditions:' : 'Conditions de Conservation :'}
               </strong>
               <span className="text-slate-600">
                 {loc.conditions_conservation}
@@ -385,7 +281,7 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
             <FileCheck className="size-5 text-emerald-600 shrink-0" />
             <div>
               <strong className="text-slate-900 block font-bold">
-                {activeLang === 'darija' ? 'حالة التوزيع بالصيدليات :' : activeLang === 'ar' ? 'حالة التوزيع بالصيدليات :' : 'Statut de Délivrance :'}
+                {activeLang === 'darija' ? 'حالة التوزيع بالصيدليات :' : activeLang === 'ar' ? 'حالة التوزيع بالصيدليات :' : activeLang === 'en' ? 'Dispensing status:' : 'Statut de Délivrance :'}
               </strong>
               <span className="text-slate-600 font-semibold">{loc.statut_delivrance}</span>
             </div>
@@ -409,15 +305,19 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
     : officialNoticeSections;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 lg:p-7">
-      {/* Backdrop blur */}
-      <div
-        onClick={onClose}
-        className="fixed inset-0 bg-slate-950/80 backdrop-blur-md transition-opacity"
-      />
+    <>
+      {/* ========================================================================= */}
+      {/* 1. ON-SCREEN INTERACTIVE MODAL (COMPLETELY HIDDEN DURING PRINTING)        */}
+      {/* ========================================================================= */}
+      <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-5 lg:p-7 print:hidden">
+        {/* Backdrop blur */}
+        <div
+          onClick={onClose}
+          className="fixed inset-0 bg-slate-950/80 backdrop-blur-md transition-opacity"
+        />
 
-      {/* Centered Modal Dialog - Realistic Pharmaceutical Paper Sheet ("Feuille") */}
-      <div className="relative w-full max-w-5xl h-[90vh] max-h-[880px] bg-[#fbfbf9] rounded-2xl shadow-[0_25px_80px_rgba(0,0,0,0.5)] flex flex-col z-10 overflow-hidden border border-[#e5e5df] text-slate-800 animate-in fade-in-50 zoom-in-95 duration-200">
+        {/* Centered Modal Dialog - Realistic Pharmaceutical Paper Sheet ("Feuille") */}
+        <div className="relative w-full max-w-5xl h-[90vh] max-h-[880px] bg-[#fbfbf9] rounded-2xl shadow-[0_25px_80px_rgba(0,0,0,0.5)] flex flex-col z-10 overflow-hidden border border-[#e5e5df] text-slate-800 animate-in fade-in-50 zoom-in-95 duration-200">
         
         {/* Header: Document Title, Badges & Instant Search Bar */}
         <div className="p-4 sm:p-5 border-b border-[#e5e5df] bg-[#fbfbf9] flex flex-col sm:flex-row sm:items-center justify-between gap-4 relative z-10">
@@ -463,6 +363,8 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
                   ? 'شرح النشرة بالصوت'
                   : activeLang === 'ar'
                   ? 'استمع لشرح النشرة'
+                  : activeLang === 'en'
+                  ? 'Listen to leaflet'
                   : 'Écouter la notice'}
               </span>
             </button>
@@ -485,30 +387,6 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
                 </button>
               )}
             </div>
-
-            <button
-              onClick={handleDownloadNoticeFile}
-              className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-[#eaeae4] transition-colors cursor-pointer"
-              title={ui.downloadNotice}
-            >
-              <Download className="size-4 text-blue-600" />
-            </button>
-
-            <button
-              onClick={onCopyNotice}
-              className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-[#eaeae4] transition-colors cursor-pointer"
-              title={ui.copySummary}
-            >
-              {copiedNotice ? <Check className="size-4 text-emerald-600" /> : <Copy className="size-4" />}
-            </button>
-
-            <button
-              onClick={() => window.print()}
-              className="p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-[#eaeae4] transition-colors cursor-pointer"
-              title={ui.print}
-            >
-              <Printer className="size-4" />
-            </button>
 
             <button
               onClick={onClose}
@@ -541,13 +419,13 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
                 <ScrollText className="size-4 shrink-0" />
                 <div className="leading-tight">
                   <span className="block text-xs font-bold">{ui.viewOriginalNotice}</span>
-                  <span className="text-[10px] opacity-80 block">{activeLang === 'darija' ? 'النشرة الأصلية الكاملة' : 'Texte authentique officiel'}</span>
+                  <span className="text-[10px] opacity-80 block">{activeLang === 'darija' ? 'النشرة الأصلية الكاملة' : activeLang === 'ar' ? 'النشرة الأصلية الكاملة' : activeLang === 'en' ? 'Authentic Official Leaflet' : 'Texte authentique officiel'}</span>
                 </div>
               </button>
             </div>
 
             <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-slate-500 block px-2">
-              {activeLang === 'darija' ? 'فهرس النشرة الطبية' : activeLang === 'ar' ? 'فهرس النشرة الطبية' : 'Sommaire Monographique'}
+              {activeLang === 'darija' ? 'فهرس النشرة الطبية' : activeLang === 'ar' ? 'فهرس النشرة الطبية' : activeLang === 'en' ? 'Leaflet Table of Contents' : 'Sommaire Monographique'}
             </span>
 
             {officialNoticeSections.map((sec) => {
@@ -825,13 +703,6 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
           </span>
           <div className="flex items-center gap-2 shrink-0">
             <button
-              onClick={() => window.print()}
-              className="px-4 py-2 rounded-xl border border-[#d0d0c8] bg-white hover:bg-slate-50 text-slate-800 font-bold text-xs flex items-center gap-1.5 transition-colors cursor-pointer shadow-2xs"
-            >
-              <Printer className="size-3.5 text-slate-600" />
-              <span>{ui.print}</span>
-            </button>
-            <button
               onClick={onClose}
               className="px-6 py-2 rounded-xl bg-slate-950 hover:bg-slate-800 text-white font-bold text-xs transition-colors cursor-pointer shadow-xs"
             >
@@ -842,5 +713,266 @@ Document officiel archivé et exporté depuis l'application DwaDiyali (دوا د
 
       </div>
     </div>
+
+      {/* ========================================================================= */}
+      {/* 2. DEDICATED CLEAN A4 PRINTABLE OFFICIAL MEDICAL LEAFLET                  */}
+      {/* ========================================================================= */}
+      <div id="printable-official-notice" className="hidden print:block font-sans text-slate-900 bg-white">
+        {/* Official Header */}
+        <div className="border-b-2 border-slate-900 pb-3 mb-4">
+          <div className="flex items-center justify-between text-[10px] font-mono uppercase tracking-wider text-slate-600 mb-1">
+            <span>
+              {activeLang === 'ar' || activeLang === 'darija'
+                ? 'المملكة المغربية • وزارة الصحة والحماية الاجتماعية • مديرية الأدوية والصيدلة (DMP)'
+                : activeLang === 'en'
+                ? 'KINGDOM OF MOROCCO • MINISTRY OF HEALTH • MEDICINES & PHARMACY DIRECTORATE (DMP)'
+                : 'ROYAUME DU MAROC • MINISTÈRE DE LA SANTÉ • DIRECTION DU MÉDICAMENT ET DE LA PHARMACIE (DMP)'}
+            </span>
+            <span className="font-bold text-slate-900">
+              {activeLang === 'ar' || activeLang === 'darija'
+                ? 'نشرة طبية رسمية معتمدة (AMM)'
+                : activeLang === 'en'
+                ? 'VALIDATED OFFICIAL PATIENT LEAFLET (AMM)'
+                : 'NOTICE OFFICIELLE VALIDÉE (AMM)'}
+            </span>
+          </div>
+
+          <div className="flex items-baseline justify-between mt-2">
+            <div>
+              <h1 className="text-2xl font-black tracking-tight text-slate-950 uppercase">
+                {loc.nom_commercial} {loc.dosage}
+              </h1>
+              <p className="text-xs font-semibold text-slate-700 mt-0.5">
+                {loc.forme} • {loc.classe}
+              </p>
+            </div>
+            <div className="text-right text-[11px] font-mono">
+              <span className="block font-bold text-blue-800">
+                Code ATC : {medication?.classe_pharmaco_therapeutique?.split('Code ATC : ')[1] || 'A02BC05'}
+              </span>
+              <span className="block text-slate-600 mt-0.5">
+                {loc.statut_delivrance}
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 1: Quantitative & Qualitative Composition */}
+        <div className="mb-4 print-avoid-break">
+          <h2 className="text-xs font-black uppercase tracking-wider text-blue-900 border-b border-blue-200 pb-0.5 mb-1.5">
+            {activeLang === 'ar' || activeLang === 'darija'
+              ? '1. التركيب والمواد الفعالة والمساعدة'
+              : activeLang === 'en'
+              ? '1. QUALITATIVE & QUANTITATIVE COMPOSITION'
+              : '1. COMPOSITION QUALITATIVE ET QUANTITATIVE'}
+          </h2>
+          <div className="space-y-1 text-xs leading-normal">
+            <p>
+              <strong>
+                {activeLang === 'ar' || activeLang === 'darija' ? 'المادة الفعالة : ' : activeLang === 'en' ? 'Active Substance: ' : 'Substance Active : '}
+              </strong>
+              {loc.composition.substance_active}
+            </p>
+            {loc.composition.excipients.length > 0 && (
+              <p>
+                <strong>
+                  {activeLang === 'ar' || activeLang === 'darija' ? 'المواد المساعدة : ' : activeLang === 'en' ? 'Excipients: ' : 'Excipients : '}
+                </strong>
+                {loc.composition.excipients.join(', ')}
+              </p>
+            )}
+            {loc.composition.excipient_effet_notoire && (
+              <p className="font-semibold text-amber-900">
+                {activeLang === 'ar' || activeLang === 'darija' ? 'تنبيه بشأن المكونات : ' : activeLang === 'en' ? 'Ingredient Alert: ' : 'Excipient à effet notoire : '}
+                {loc.composition.excipient_effet_notoire}
+              </p>
+            )}
+          </div>
+        </div>
+
+        {/* Section 2: Approved Indications */}
+        <div className="mb-4 print-avoid-break">
+          <h2 className="text-xs font-black uppercase tracking-wider text-blue-900 border-b border-blue-200 pb-0.5 mb-1.5">
+            {activeLang === 'ar' || activeLang === 'darija'
+              ? '2. دواعي الاستعمال العلاجية المرخصة (AMM)'
+              : activeLang === 'en'
+              ? '2. APPROVED THERAPEUTIC INDICATIONS (AMM)'
+              : '2. INDICATIONS THÉRAPEUTIQUES VALIDÉES (AMM)'}
+          </h2>
+          <ul className="list-disc list-inside space-y-0.5 text-xs text-slate-800 leading-normal">
+            {loc.indications.map((ind, i) => (
+              <li key={i}>{ind}</li>
+            ))}
+          </ul>
+        </div>
+
+        {/* Section 3: Posology & Administration */}
+        <div className="mb-4 print-avoid-break">
+          <h2 className="text-xs font-black uppercase tracking-wider text-blue-900 border-b border-blue-200 pb-0.5 mb-1.5">
+            {activeLang === 'ar' || activeLang === 'darija'
+              ? '3. الجرعات وطريقة التناول والاستعمال'
+              : activeLang === 'en'
+              ? '3. DOSAGE & METHOD OF ADMINISTRATION'
+              : "3. POSOLOGIE ET MODE D'ADMINISTRATION"}
+          </h2>
+          <div className="space-y-1.5 text-xs leading-normal">
+            <p>
+              <strong>
+                {activeLang === 'ar' || activeLang === 'darija' ? 'طريقة الاستعمال : ' : activeLang === 'en' ? 'Administration Method: ' : "Mode d'administration : "}
+              </strong>
+              {loc.posologie.mode_administration}
+            </p>
+            {loc.posologie.doses.length > 0 && (
+              <div className="pt-0.5">
+                <span className="font-bold block mb-0.5">
+                  {activeLang === 'ar' || activeLang === 'darija' ? 'الجرعات المعتمدة حسب الحالة :' : activeLang === 'en' ? 'Dosage by condition:' : 'Posologies par indication :'}
+                </span>
+                <ul className="list-disc list-inside space-y-0.5">
+                  {loc.posologie.doses.map((d, i) => (
+                    <li key={i}>
+                      <strong>{d.pathologie} :</strong> {d.dose}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            <div className="grid grid-cols-2 gap-3 pt-1">
+              <div>
+                <strong>
+                  {activeLang === 'ar' || activeLang === 'darija' ? 'في حال نسيان الجرعة :' : activeLang === 'en' ? 'In case of missed dose:' : "En cas d'oubli :"}
+                </strong>
+                <p>{loc.posologie.oubli}</p>
+              </div>
+              <div>
+                <strong>
+                  {activeLang === 'ar' || activeLang === 'darija' ? 'في حال تناول جرعة زائدة :' : activeLang === 'en' ? 'In case of overdose:' : 'En cas de surdosage :'}
+                </strong>
+                <p>{loc.posologie.surdosage}</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Section 4: Absolute Contraindications */}
+        <div className="mb-4 print-avoid-break">
+          <h2 className="text-xs font-black uppercase tracking-wider text-red-800 border-b border-red-300 pb-0.5 mb-1.5">
+            {activeLang === 'ar' || activeLang === 'darija'
+              ? '4. موانع الاستعمال والتحذيرات الصارمة'
+              : activeLang === 'en'
+              ? '4. CONTRAINDICATIONS & MANDATORY WARNINGS'
+              : '4. CONTRE-INDICATIONS ET MISES EN GARDE STRICTES'}
+          </h2>
+          <div className="space-y-1.5 text-xs leading-normal">
+            <p className="font-bold text-red-900">
+              {activeLang === 'ar' || activeLang === 'darija'
+                ? 'ممنوع منعاً باتاً تناول هذا الدواء في الحالات التالية :'
+                : activeLang === 'en'
+                ? 'Strictly contraindicated in the following situations:'
+                : 'Ne jamais prendre ce médicament dans les cas suivants :'}
+            </p>
+            <ul className="list-disc list-inside space-y-0.5">
+              {loc.contre_indications.map((ci, i) => (
+                <li key={i} className="font-semibold text-red-950">{ci}</li>
+              ))}
+            </ul>
+            {loc.mises_en_garde.length > 0 && (
+              <div className="pt-0.5">
+                <span className="font-bold block mb-0.5">
+                  {activeLang === 'ar' || activeLang === 'darija' ? 'تحذيرات خاصة :' : activeLang === 'en' ? 'Special warnings:' : "Mises en garde spéciales :"}
+                </span>
+                <ul className="list-disc list-inside space-y-0.5 text-slate-700">
+                  {loc.mises_en_garde.map((mg, i) => (
+                    <li key={i}>{mg}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Section 5: Adverse Effects */}
+        <div className="mb-4 print-avoid-break">
+          <h2 className="text-xs font-black uppercase tracking-wider text-amber-900 border-b border-amber-300 pb-0.5 mb-1.5">
+            {activeLang === 'ar' || activeLang === 'darija'
+              ? '5. الآثار الجانبية وعلامات الخطر'
+              : activeLang === 'en'
+              ? '5. ADVERSE EFFECTS & EMERGENCY SYMPTOMS'
+              : '5. EFFETS INDÉSIRABLES ET SIGNES DE VIGILANCE'}
+          </h2>
+          <div className="space-y-1.5 text-xs leading-normal">
+            {loc.effets_indesirables.urgents.length > 0 && (
+              <div>
+                <strong className="block text-red-900 font-bold mb-0.5">
+                  {activeLang === 'ar' || activeLang === 'darija'
+                    ? '[أعراض خطيرة تستوجب إيقاف العلاج فوراً] :'
+                    : activeLang === 'en'
+                    ? '[URGENT: STOP TREATMENT & CALL EMERGENCY] :'
+                    : '[URGENCE : ARRÊT DU TRAITEMENT & APPEL MÉDECIN] :'}
+                </strong>
+                <ul className="list-disc list-inside space-y-0.5 font-semibold text-red-950">
+                  {loc.effets_indesirables.urgents.map((u, i) => (
+                    <li key={i}>{u}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+            {loc.effets_indesirables.frequents.length > 0 && (
+              <div>
+                <strong className="block text-slate-700 font-bold mb-0.5">
+                  {activeLang === 'ar' || activeLang === 'darija' ? 'آثار جانبية محتملة لكنها طفيفة :' : activeLang === 'en' ? 'Common but mild effects:' : 'Effets fréquents mais bénins :'}
+                </strong>
+                <ul className="list-disc list-inside space-y-0.5 text-slate-700">
+                  {loc.effets_indesirables.frequents.map((f, i) => (
+                    <li key={i}>{f}</li>
+                  ))}
+                </ul>
+              </div>
+            )}
+          </div>
+        </div>
+
+        {/* Section 6: Storage & Traceability */}
+        <div className="mb-4 print-avoid-break border-t border-slate-300 pt-2">
+          <div className="grid grid-cols-2 gap-3 text-xs">
+            <div>
+              <strong>
+                {activeLang === 'ar' || activeLang === 'darija' ? 'شروط الحفظ :' : activeLang === 'en' ? 'Storage conditions:' : 'Conditions de conservation :'}
+              </strong>
+              <p>{loc.conditions_conservation}</p>
+            </div>
+            <div>
+              <strong>
+                {activeLang === 'ar' || activeLang === 'darija' ? 'حالة التوزيع :' : activeLang === 'en' ? 'Dispensing status:' : 'Statut de délivrance :'}
+              </strong>
+              <p>{loc.statut_delivrance}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Document Footer Signatures & Emergency */}
+        <div className="border-t-2 border-slate-900 pt-2 flex items-center justify-between text-[10px] font-mono text-slate-600 print-avoid-break">
+          <div>
+            <span className="block font-bold text-slate-900">
+              DwaDiyali (دوا ديالي) • Service Numérique d'Éducation Thérapeutique
+            </span>
+            <span className="block">
+              {ui.legalFooter}
+            </span>
+          </div>
+          <div className="text-right">
+            <span className="block font-bold text-red-700">
+              {activeLang === 'ar' || activeLang === 'darija'
+                ? 'طوارئ الإسعاف الطبي : 141 (المغرب) / 112 (دولي)'
+                : activeLang === 'en'
+                ? 'EMERGENCY MEDICAL SERVICES: 141 (Morocco) / 112 (International)'
+                : "URGENCES MÉDICALES : 141 (Maroc) / 112 (International)"}
+            </span>
+            <span className="block text-slate-500">
+              Notice certifiée conforme à l'AMM
+            </span>
+          </div>
+        </div>
+      </div>
+    </>
   );
 }

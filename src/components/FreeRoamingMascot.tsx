@@ -436,10 +436,26 @@ export default function FreeRoamingMascot({
                       }
                     }}
                     className="px-2.5 py-1 rounded-lg bg-blue-50 hover:bg-blue-100 text-blue-700 text-[11px] font-semibold transition-colors flex items-center gap-1 shadow-2xs cursor-pointer"
-                    title="Réécouter Dr. Pilly"
+                    title={
+                      language === 'en'
+                        ? 'Listen again to Dr. Pilly'
+                        : language === 'ar'
+                        ? 'إعادة الاستماع للدكتور بيلي'
+                        : language === 'darija'
+                        ? 'عاود سمع للدكتور بيلي'
+                        : 'Réécouter Dr. Pilly'
+                    }
                   >
                     <Volume2 className="size-3" />
-                    <span>Réécouter</span>
+                    <span>
+                      {language === 'en'
+                        ? 'Listen again'
+                        : language === 'ar'
+                        ? 'إعادة الاستماع'
+                        : language === 'darija'
+                        ? 'عاود سمع'
+                        : 'Réécouter'}
+                    </span>
                   </button>
 
                   <button

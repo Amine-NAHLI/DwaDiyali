@@ -25,12 +25,30 @@ import { Medication, SupportedLanguage } from '@/types/medication';
 import { audioManager } from '@/lib/audio';
 import medicamentsData from '@/data/medicaments.json';
 
-const SCAN_GUIDANCE_GREETINGS: Record<SupportedLanguage, string> = {
+export const SCAN_GUIDANCE_GREETINGS: Record<SupportedLanguage, string> = {
   fr: "Bonjour ! Prêt pour l'étape suivante ? Prenez en photo ou déposez l'image de votre boîte de médicament pour que je puisse l'analyser !",
   darija: "سلام ! واجد للمرحلة الجاية ؟ صور ولا حط تصويرة باكيطة الدوا ديالك باش نقراها ونفهموها مجموعين !",
   ar: "أهلاً بك ! هل أنت جاهز للخطوة التالية ؟ التقط صورة لعلبة الدواء أو قم بتحميلها هنا لأقوم بتحليلها فوراً !",
   en: "Hello! Ready for the next step? Take a photo or upload an image of your medicine box so I can analyze it for you!",
 };
+
+export function getScanGuidanceGreeting(lang: SupportedLanguage, name?: string): string {
+  const base = SCAN_GUIDANCE_GREETINGS[lang] || SCAN_GUIDANCE_GREETINGS.fr;
+  if (!name || !name.trim()) return base;
+  const n = name.trim();
+  switch (lang) {
+    case 'fr':
+      return `Bonjour ${n} ! Prêt pour l'étape suivante ? Prenez en photo ou déposez l'image de votre boîte de médicament pour que je puisse l'analyser !`;
+    case 'en':
+      return `Hello ${n}! Ready for the next step? Take a photo or upload an image of your medicine box so I can analyze it for you!`;
+    case 'darija':
+      return `سلام ${n} ! واجد للمرحلة الجاية ؟ صور ولا حط تصويرة باكيطة الدوا ديالك باش نقراها ونفهموها مجموعين !`;
+    case 'ar':
+      return `أهلاً بك يا ${n} ! هل أنت جاهز للخطوة التالية ؟ التقط صورة لعلبة الدواء أو قم بتحميلها هنا لأقوم بتحليلها فوراً !`;
+    default:
+      return base;
+  }
+}
 
 const SCAN_PAGE_TEXTS: Record<
   SupportedLanguage,
@@ -179,13 +197,13 @@ const SCAN_PAGE_TEXTS: Record<
 
 export default function ScanPage() {
   const router = useRouter();
-  const { language, setSelectedMedication } = useApp();
+  const { language, userName, setSelectedMedication } = useApp();
   const webcamRef = useRef<Webcam>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
   const activeLang: SupportedLanguage = language || 'fr';
   const currentTexts = SCAN_PAGE_TEXTS[activeLang] || SCAN_PAGE_TEXTS.fr;
-  const guidanceSpeech = SCAN_GUIDANCE_GREETINGS[activeLang] || SCAN_GUIDANCE_GREETINGS.fr;
+  const guidanceSpeech = getScanGuidanceGreeting(activeLang, userName);
 
   // Active tab: 'upload' (default) or 'camera'
   const [activeTab, setActiveTab] = useState<'upload' | 'camera'>('upload');
@@ -204,6 +222,7 @@ export default function ScanPage() {
 
   // Automatically welcome the user with Dr. Pilly speech when entering the scan page
   useEffect(() => {
+    hasSpokenRef.current = false;
     audioManager.prefetch(guidanceSpeech, activeLang);
 
     const timer = setTimeout(() => {
@@ -211,26 +230,10 @@ export default function ScanPage() {
         hasSpokenRef.current = true;
         audioManager.speak(guidanceSpeech, activeLang);
       }
-    }, 350);
-
-    // Fallback: unlock and speak on first user click if browser/Brave blocked autoplay
-    const handleFirstGesture = () => {
-      audioManager.unlock();
-      if (!hasSpokenRef.current || !audioManager.getIsSpeaking()) {
-        hasSpokenRef.current = true;
-        audioManager.speak(guidanceSpeech, activeLang);
-      }
-      window.removeEventListener('click', handleFirstGesture);
-      window.removeEventListener('touchstart', handleFirstGesture);
-    };
-
-    window.addEventListener('click', handleFirstGesture, { once: true });
-    window.addEventListener('touchstart', handleFirstGesture, { once: true });
+    }, 400);
 
     return () => {
       clearTimeout(timer);
-      window.removeEventListener('click', handleFirstGesture);
-      window.removeEventListener('touchstart', handleFirstGesture);
     };
   }, [guidanceSpeech, activeLang]);
 

@@ -24,6 +24,7 @@ interface Interactive3DPillProps {
   medicationId?: string;
   frameless?: boolean;
   className?: string;
+  turnHint?: string;
 }
 
 export type PillViewMode = 'exterior' | 'cutaway' | 'aura';
@@ -37,6 +38,7 @@ export default function Interactive3DPill({
   medicationId = 'raciper-20mg',
   frameless = false,
   className = '',
+  turnHint,
 }: Interactive3DPillProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -475,7 +477,7 @@ export default function Interactive3DPill({
       <div className="absolute bottom-3 inset-x-3 flex items-center justify-between pointer-events-none z-10">
         {/* Interaction Hint */}
         <div className="px-3 py-1 rounded-full bg-white/90 backdrop-blur-md border border-slate-200/60 shadow-2xs text-[11px] text-slate-600 font-medium">
-          Glisser pour tourner à 360°
+          {turnHint || 'Glisser pour tourner à 360°'}
         </div>
 
         {/* Zoom & Auto-Rotate Controls */}

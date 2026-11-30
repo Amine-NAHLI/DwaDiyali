@@ -228,12 +228,12 @@ export default function NoticeHero({
 
             {/* Active Substances Stacked in Vivid Blue as Reference */}
             <div className="space-y-1 text-2xl sm:text-3xl font-black text-blue-600 tracking-tight">
-              {loc.id.includes('magfil') ? (
-                <>
-                  <div>Magnésium 375 mg +</div>
-                  <div>Vitamine B6 2 mg +</div>
-                  <div>Vitamine B2 1,4 mg</div>
-                </>
+              {loc.dosage && loc.dosage.includes('+') ? (
+                loc.dosage.split('+').map((sub, idx, arr) => (
+                  <div key={idx}>
+                    {sub.trim()} {idx < arr.length - 1 ? '+' : ''}
+                  </div>
+                ))
               ) : (
                 <div>{loc.dosage}</div>
               )}
@@ -268,7 +268,13 @@ export default function NoticeHero({
             {/* Mandatory Legal Mention */}
             <div className="text-[11px] text-slate-500 font-medium leading-tight">
               {loc.id.includes('magfil')
-                ? "Mention Légale Obligatoire : COMPLÉMENT ALIMENTAIRE N'EST PAS UN MÉDICAMENT"
+                ? activeLang === 'en'
+                  ? "Mandatory Legal Notice: DIETARY SUPPLEMENT IS NOT A MEDICINE"
+                  : activeLang === 'ar'
+                  ? "تنويه قانوني إلزامي: المكمل الغذائي ليس دواءً"
+                  : activeLang === 'darija'
+                  ? "إشعار قانوني إلزامي: هاد المكمل الغذائي راه ماشي دوا"
+                  : "Mention Légale Obligatoire : COMPLÉMENT ALIMENTAIRE N'EST PAS UN MÉDICAMENT"
                 : ui.legalFooter}
             </div>
 
@@ -292,13 +298,22 @@ export default function NoticeHero({
                 label={loc.nom_commercial?.split(' ')[0] || 'DWA'}
                 dosage={loc.dosage_badge}
                 medicationId={loc.id}
+                turnHint={ui.turn3dHint}
               />
             </div>
 
             {/* Official Security Notice */}
             <div className="mt-3 flex items-center justify-center gap-2 text-[11px] font-mono text-slate-500">
               <Lock className="size-3 text-slate-400" />
-              <span>{activeLang === 'darija' ? 'معطيات محمية • نشرة معتمدة' : activeLang === 'ar' ? 'بيانات مؤمنة • نشرة معتمدة' : 'Données sécurisées • Notices officielles'}</span>
+              <span>
+                {activeLang === 'darija'
+                  ? 'معطيات محمية • نشرة معتمدة'
+                  : activeLang === 'ar'
+                  ? 'بيانات مؤمنة • نشرة معتمدة'
+                  : activeLang === 'en'
+                  ? 'Encrypted Data • Official Leaflet'
+                  : 'Données sécurisées • Notices officielles'}
+              </span>
             </div>
           </div>
 
