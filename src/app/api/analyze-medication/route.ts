@@ -218,6 +218,7 @@ Réponds STRICTEMENT au format JSON valide selon cette structure :
       success: true,
       medicationId: finalMedication.id,
       medication: finalMedication,
+      isOfficialDatabase: !!match,
     });
   } catch (error: any) {
     console.error('Analyze Medication Exception:', error);

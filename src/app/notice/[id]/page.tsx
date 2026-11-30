@@ -17,6 +17,8 @@ import NoticeSafety, { CountryEmergency } from '@/components/notice/NoticeSafety
 import NoticeFaq from '@/components/notice/NoticeFaq';
 import NoticeModal from '@/components/notice/NoticeModal';
 import NoticeNotFound from '@/components/notice/NoticeNotFound';
+import { NoticeInteractionRadar } from '@/components/notice/NoticeInteractionRadar';
+import { NoticeVoiceQA } from '@/components/notice/NoticeVoiceQA';
 import { FileText } from 'lucide-react';
 
 const EMERGENCY_SERVICES: Record<string, CountryEmergency> = GLOBAL_EMERGENCY_DIRECTORY;
@@ -316,6 +318,13 @@ function NoticeDetailContent() {
         posologieTheme={posologieTheme}
       />
 
+      {/* 3.5 RADAR D'INTERACTIONS MÉDICAMENTEUSES (DUO-SCAN) */}
+      <NoticeInteractionRadar
+        currentMed={loc}
+        activeLang={activeLang}
+        userName={userName}
+      />
+
       {/* 4. SAFETY & EMERGENCY CALLOUT SECTION */}
       <NoticeSafety
         loc={loc}
@@ -339,6 +348,20 @@ function NoticeDetailContent() {
         onResetLocation={() => setHasRequestedLocation(false)}
         emergencyServices={EMERGENCY_SERVICES}
       />
+
+      {/* 4.5 QUESTION VOCALE OUVERTE À DR. PILLY (VOICE AI Q&A) */}
+      <div className="max-w-4xl mx-auto px-4 sm:px-8 py-6">
+        <NoticeVoiceQA
+          medication={{
+            id: medication?.id || medId,
+            name: `${(medication as any)?.nom_commercial || (loc as any)?.nom_commercial || 'Médicament'} ${(medication as any)?.dosage || ''}`.trim(),
+            dci: (medication as any)?.composition?.substance_active || (loc as any)?.composition?.substance_active || '',
+            category: (medication as any)?.classe_pharmaco_therapeutique || (loc as any)?.classe_pharmaco_therapeutique || ''
+          }}
+          activeLang={activeLang}
+          userName={userName}
+        />
+      </div>
 
       {/* 5. PRACTICAL FAQ SECTION (LIGHT THEME) */}
       <NoticeFaq

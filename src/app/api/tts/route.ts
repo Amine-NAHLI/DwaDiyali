@@ -278,53 +278,89 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    let audioBuffer: Buffer;
+    let audioBuffer: Buffer = Buffer.alloc(0);
     const contentType = 'audio/mpeg';
 
-    // 2. DARIJA & ARABE -> ElevenLabs Charlie with extra "Happy / Smiling" settings
+    // 2. DARIJA & ARABE -> ElevenLabs Charlie with extra "Happy / Smiling" settings (with seamless OpenAI fallback)
     if (isArabicOrDarija) {
+      let elevenSuccess = false;
       const elevenKey = process.env.ELEVENLABS_API_KEY;
-      if (!elevenKey) {
-        return NextResponse.json(
-          { error: 'ELEVENLABS_API_KEY is not configured in .env.local' },
-          { status: 500 }
-        );
+
+      if (elevenKey) {
+        try {
+          const voice = voiceId || ELEVENLABS_VOICE_ID;
+          const elevenRes = await fetch(
+            `https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`,
+            {
+              method: 'POST',
+              headers: {
+                'xi-api-key': elevenKey,
+                'Content-Type': 'application/json',
+                Accept: 'audio/mpeg',
+              },
+              body: JSON.stringify({
+                text: normalizedText,
+                model_id: 'eleven_multilingual_v2',
+                voice_settings: {
+                  stability: 0.38,
+                  similarity_boost: 0.85,
+                  style: 0.35,
+                  use_speaker_boost: true,
+                },
+              }),
+            }
+          );
+
+          if (elevenRes.ok) {
+            const arr = await elevenRes.arrayBuffer();
+            audioBuffer = Buffer.from(arr);
+            elevenSuccess = true;
+          } else {
+            const errText = await elevenRes.text();
+            console.warn('ElevenLabs unavailable or quota reached for Darija/Arabic, switching to OpenAI HD TTS:', elevenRes.status, errText);
+          }
+        } catch (err) {
+          console.warn('ElevenLabs network exception, switching to OpenAI HD TTS:', err);
+        }
       }
 
-      const voice = voiceId || ELEVENLABS_VOICE_ID;
-      const elevenRes = await fetch(
-        `https://api.elevenlabs.io/v1/text-to-speech/${voice}?output_format=mp3_44100_128`,
-        {
+      // If ElevenLabs was not available or failed, seamlessly generate with OpenAI HD TTS (voice: onyx/nova)
+      if (!elevenSuccess) {
+        const openaiKey = process.env.OPENAI_API_KEY;
+        if (!openaiKey) {
+          return NextResponse.json(
+            { error: 'Neither ElevenLabs nor OpenAI TTS API key is available' },
+            { status: 500 }
+          );
+        }
+
+        const openaiRes = await fetch('https://api.openai.com/v1/audio/speech', {
           method: 'POST',
           headers: {
-            'xi-api-key': elevenKey,
+            Authorization: `Bearer ${openaiKey}`,
             'Content-Type': 'application/json',
-            Accept: 'audio/mpeg',
           },
           body: JSON.stringify({
-            text: normalizedText,
-            model_id: 'eleven_multilingual_v2',
-            voice_settings: {
-              stability: 0.38,          // Stabilité optimale pour fluidité arabe et darija
-              similarity_boost: 0.85,
-              style: 0.35,              // Expressivité chaleureuse, bienveillante et rassurante
-              use_speaker_boost: true,
-            },
+            model: 'tts-1-hd',
+            voice: 'onyx', // Onyx provides natural, warm Arabic and Darija phonetics
+            input: normalizedText,
+            response_format: 'mp3',
+            speed: 1.0,
           }),
+        });
+
+        if (!openaiRes.ok) {
+          const errText = await openaiRes.text();
+          console.error('OpenAI TTS fallback failed:', openaiRes.status, errText);
+          return NextResponse.json(
+            { error: 'TTS generation failed', details: errText },
+            { status: openaiRes.status }
+          );
         }
-      );
 
-      if (!elevenRes.ok) {
-        const errText = await elevenRes.text();
-        console.error('ElevenLabs API error for Arabic/Darija:', elevenRes.status, errText);
-        return NextResponse.json(
-          { error: 'ElevenLabs Arabic/Darija generation failed', details: errText },
-          { status: elevenRes.status }
-        );
+        const arr = await openaiRes.arrayBuffer();
+        audioBuffer = Buffer.from(arr);
       }
-
-      const arr = await elevenRes.arrayBuffer();
-      audioBuffer = Buffer.from(arr);
     } else {
       // 3. FRENCH & ENGLISH -> OpenAI ChatGPT Official Voice (tts-1-hd, voice: nova)
       // 'nova' is ultra-cheerful, happy, active and smiling
